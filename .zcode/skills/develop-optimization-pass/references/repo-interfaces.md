@@ -140,6 +140,30 @@ every executed step's gate held.
 Full-set runs with correctness/paired are long: run them detached per the
 long-command rule and poll `verdict.json`.
 
+## The declined-weight census: the ranked refusal backlog
+
+`tools/optimization/declined_weight.py` joins the landed rules' REFUSED
+forms with per-pc dynamic weights over the paired set (canonical staging +
+collect_metrics + the pc manifest, identity-checked) — the widening
+round's entry ranking:
+
+```bash
+python3 -B tools/optimization/declined_weight.py --out <round-dir>/dw    # all 8
+python3 -B tools/optimization/declined_weight.py --only attn --out <dir> # one case
+```
+
+It reports per case, ranked across cases: the declined FORMS still present
+in the emitted stream with site counts and dynamic weight per call (the
+where and how much) — currently `imm-fold:li+add-foldable` and
+`branch-fuse:unfused-slt+branch`, one table entry per rule, extensible —
+alongside the artifact's declined counters by reason (the why; the matmul16
+smoke found exactly the 6 multi-use li+add pairs the imm-fold counter
+records). The stream alone cannot prove single-use, so the foldable-looking
+mass is a ranking, not a rewrite list: reason disambiguation is the round's
+job. Raw per-pc counts and staged objects are deleted after reading unless
+`--keep-raw`. The output feeds LEADS.md rows and the exploration round's
+entry ranking.
+
 ## Flipping a rule's default (the checklist three flips established)
 
 Promoting a behavior switch's default is a round outcome with its own route
@@ -218,7 +242,9 @@ One directory per round under `docs/compiler-agent/optimizations/`:
 `RECORD.md` (goal/outcome, why, transformation & reuse contract — the seven
 fields, validation & measurements, practices, migration recipe) is THE
 deliverable the human reads; update `INDEX.md` with one row linking
-transformation, IR/structure and outcome. Record format: the
+transformation, IR/structure and outcome; maintain `optimizations/LEADS.md`
+at the same close — one row per lead with its status and closure axis.
+Record format: the
 optimization-record guide in the optimization skill's references. Failed
 attempts keep their records; a later success links them, never overwrites.
 

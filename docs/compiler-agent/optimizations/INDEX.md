@@ -2,7 +2,8 @@
 
 One record per optimization attempt, linked by transformation, IR
 structure, lesson and outcome (the optimization-record guide's layout).
-Evidence roots are absolute under this project.
+Evidence roots are absolute under this project. Lead status (open/closed
+and each closure axis) lives in [LEADS.md](LEADS.md).
 
 ## Snapshot
 

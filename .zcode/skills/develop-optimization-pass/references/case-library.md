@@ -168,20 +168,7 @@ full evidence.
   per-pc mnemonic×block join (stubs attributed to themselves) reproduced
   the +120,320/-94,720 table to the instruction and disproved the
   plausible "interference forced by the rotated shape" story in one table.
-- Known open leads at the last round's close — status after the 2026-11-16
-  cross-round retrospective (design-retrospectives/cross-round-retrospective-
-  20261116.md): the allocator's stability/coalescing under CFG-shape changes
-  ~~REMAINS the #1 lead~~ **CLOSED by the allocator-stability round** (the
-  arg<->param coalescing preference, default on; the rotation's blocker
-  removed and the pass promoted to default on); the ~649k
-  reload boundary is RESOLVED (no defect — the r9/r10 reloads are the guard
-  blocks' own block-scoped reloads, the "inside chunk9_body" reading was a
-  block-membership tooling artifact, and the guard predicate then deleted
-  those blocks: reload 728k→609k, ~403k after the edge-reload deferral);
-  operator_entry is attributed (1.05M/call = 4.4% of attention, a dispatch
-  floor on the smallest cases, diminishing returns); the structural sconst
-  mass is judged STRUCTURAL under the current remat policy (no algebraic
-  lever, hoisting measured negative twice). Second-priority lead: the vsetvli
-  staging region dance (~2.40M/call on attention) via region-scheduler
-  restructure or staging round-trip elimination — design-class, no
-  implementation evidence yet.
+- Lead status lives in `docs/compiler-agent/optimizations/LEADS.md` — one row
+  per lead (status + closure axis), the queryable
+  no-retry-unless-a-new-axis list. This file keeps the technique
+  distillations only.

@@ -36,14 +36,21 @@ Load the references you need, not all of them at once:
   dynamic-instruction metric, running correctness checks and writing records;
 - [case library](references/case-library.md) — the distilled, reusable
   techniques and lessons from the recorded rounds in
-  `docs/compiler-agent/optimizations/` (query it before designing anything).
+  `docs/compiler-agent/optimizations/` (query it before designing anything);
+- [the exploration round](references/exploration-round.md) — the time-boxed
+  no-preselected-candidate round type over the current default: fresh
+  dynamic-weighted census in, evidence-decided candidates out, decline-by-
+  census as a first-class outcome.
 
 ## The loop
 
 1. **Locate a real opportunity.** Never start from a transform you want to
    apply; start from a measured or directly observable cost: a metrics origin
    class from `tools/profiling/`, a static or dynamic-weighted census of the
-   emitted forms, a recorded open lead in the round INDEX, or an exploration
+   emitted forms, a recorded open lead in
+   [LEADS.md](../../../../docs/compiler-agent/optimizations/LEADS.md) or the
+   declined-weight census's ranked backlog
+   (`tools/optimization/declined_weight.py`), or an exploration
    pass over the current default (a fresh census that may also split a closed
    class on a NEW axis — a "structural" verdict is lever-specific; cite the
    closed verdict's exact lever before reopening). Check the case library
