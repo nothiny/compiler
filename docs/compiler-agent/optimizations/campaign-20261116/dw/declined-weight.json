@@ -1,0 +1,700 @@
+{
+  "schema": "a100c-declined-weight/v1",
+  "git": {
+    "head": "fe500dddbc7e66a8d79d0f5882c777a7a5099183",
+    "dirty_files": 1,
+    "dirty": true
+  },
+  "cases": {
+    "attn": {
+      "case": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+      "key": "abb06e3174e81b256c0bb13a92b0de5b83e7a22bfe14d3906ae2f2b1c6a14fb4",
+      "identity": "f0cf25b0701c3d2b",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 49,
+            "stubs_declined": 24,
+            "stubs_removed": 25
+          },
+          "peephole_immfold": {
+            "declined_consumer": 44,
+            "declined_multi_use": 4,
+            "declined_range": 47,
+            "fired": 34
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 646,
+          "coalesce_declined_uncolored": 1589,
+          "coalesce_fired": 2114
+        },
+        "passes": {
+          "copyprop": {
+            "fired": 0,
+            "declined": 2,
+            "reasons": {
+              "realize materialises broadcast extents as real": 2
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 4,
+          "dynamic_per_call": 3072.0,
+          "top_sites": [
+            {
+              "pc": 72486,
+              "per_call": 1024.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=464"
+            },
+            {
+              "pc": 73090,
+              "per_call": 1024.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=659"
+            },
+            {
+              "pc": 72624,
+              "per_call": 512.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=508"
+            },
+            {
+              "pc": 74666,
+              "per_call": 512.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=1126"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    },
+    "fd2": {
+      "case": "suite/perf/flash_decode.py#[2, 2, 32, 32]#bfloat16",
+      "key": "e52ec03e6c0766dc00fa2d07bf06a04bd7c17f3f01950f8bd2e11711d051845d",
+      "identity": "a876066ac73abdbd",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 48,
+            "stubs_declined": 31,
+            "stubs_removed": 17
+          },
+          "peephole_immfold": {
+            "declined_consumer": 44,
+            "declined_multi_use": 1,
+            "declined_range": 57,
+            "fired": 37
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 1019,
+          "coalesce_declined_uncolored": 1349,
+          "coalesce_fired": 1626
+        },
+        "passes": {
+          "constprop": {
+            "fired": 4,
+            "declined": 16,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 16
+            }
+          },
+          "copyprop": {
+            "fired": 0,
+            "declined": 4,
+            "reasons": {
+              "realize materialises broadcast extents as real": 4
+            }
+          },
+          "licm": {
+            "fired": 14,
+            "declined": 48,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 16,
+              "memory access 'load' is never hoisted": 8,
+              "region-final binding: the join resolves the name at the def": 16,
+              "result name re-bound inside the loop body": 8
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 1,
+          "dynamic_per_call": 4.0,
+          "top_sites": [
+            {
+              "pc": 72788,
+              "per_call": 4.0,
+              "text": "li t1, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/flash_decode.py:20:1 ; op=555"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    },
+    "lindrop": {
+      "case": "suite/dev/linear_dropout_softmax_kernel.py#[16, 128, 128]#float16",
+      "key": "3ece9dd4bd352e041b5846a39f981da88f50d741d04ba3e7b5c1b86675b95603",
+      "identity": "836179f53bd909a0",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 49,
+            "stubs_declined": 27,
+            "stubs_removed": 26
+          },
+          "peephole_immfold": {
+            "declined_consumer": 44,
+            "declined_multi_use": 3,
+            "fired": 52
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 630,
+          "coalesce_declined_uncolored": 1199,
+          "coalesce_fired": 1299
+        },
+        "passes": {
+          "constprop": {
+            "fired": 11,
+            "declined": 16,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 16
+            }
+          },
+          "copyprop": {
+            "fired": 0,
+            "declined": 4,
+            "reasons": {
+              "realize materialises broadcast extents as real": 4
+            }
+          },
+          "cse": {
+            "fired": 19,
+            "declined": 11,
+            "reasons": {
+              "uses remain at loop-carried sites: the candidate's def stays": 11
+            }
+          },
+          "licm": {
+            "fired": 50,
+            "declined": 98,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 16,
+              "memory access 'load' is never hoisted": 20,
+              "operand does not dominate the loop": 10,
+              "region-final binding: the join resolves the name at the def": 28,
+              "result name re-bound inside the loop body": 24
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 3,
+          "dynamic_per_call": 192.0,
+          "top_sites": [
+            {
+              "pc": 73170,
+              "per_call": 64.0,
+              "text": "li t1, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=660"
+            },
+            {
+              "pc": 75524,
+              "per_call": 64.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=1355"
+            },
+            {
+              "pc": 79588,
+              "per_call": 64.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=2560"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    },
+    "matmul16": {
+      "case": "suite/perf/matmul.py#[16, 16, 16]#float16",
+      "key": "80f8c2968acbb4e4650fbff76a91a414788c0d1df35e4bc3b493a8f442b16f74",
+      "identity": "3ab9bd6fdfd1aee1",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 63,
+            "stubs_declined": 38,
+            "stubs_removed": 30
+          },
+          "peephole_immfold": {
+            "declined_consumer": 71,
+            "declined_multi_use": 6,
+            "declined_range": 28,
+            "fired": 166
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 672,
+          "coalesce_declined_uncolored": 999,
+          "coalesce_fired": 1488
+        },
+        "passes": {
+          "constprop": {
+            "fired": 2,
+            "declined": 4,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 4
+            }
+          },
+          "licm": {
+            "fired": 18,
+            "declined": 20,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 4,
+              "memory access 'load' is never hoisted": 8,
+              "region-final binding: the join resolves the name at the def": 8
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 6,
+          "dynamic_per_call": 42.0,
+          "top_sites": [
+            {
+              "pc": 78940,
+              "per_call": 16.0,
+              "text": "li t2, 16",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py:35:15 ; op=2337"
+            },
+            {
+              "pc": 79926,
+              "per_call": 16.0,
+              "text": "li s1, 16",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py:35:15 ; op=2657"
+            },
+            {
+              "pc": 77796,
+              "per_call": 4.0,
+              "text": "li s7, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py:35:15 ; op=1985"
+            },
+            {
+              "pc": 78450,
+              "per_call": 4.0,
+              "text": "li s7, 1",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py:35:15 ; op=2187"
+            },
+            {
+              "pc": 71728,
+              "per_call": 1.0,
+              "text": "li t0, 16",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py:21:1 ; op=241"
+            },
+            {
+              "pc": 72370,
+              "per_call": 1.0,
+              "text": "li t0, 16",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py:21:1 ; op=440"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    },
+    "sm17": {
+      "case": "suite/dev/softmax_single_block_forward_kernel.py#[20, 17]#float16",
+      "key": "ae560d7d7c52eb72b6d71b5d7d542107f5cdec27d3fe53f4d75a5a71d902d659",
+      "identity": "204b7e0bce1c5376",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 56,
+            "stubs_declined": 30,
+            "stubs_removed": 28
+          },
+          "peephole_immfold": {
+            "declined_consumer": 50,
+            "declined_multi_use": 5,
+            "fired": 80
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 76,
+          "coalesce_declined_uncolored": 88,
+          "coalesce_fired": 168
+        },
+        "passes": {
+          "constprop": {
+            "fired": 2,
+            "declined": 8,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 4,
+              "region-final binding kept: the join resolves the name at the def": 1,
+              "uses remain at loop-carried sites: the fold changes nothing": 3
+            }
+          },
+          "licm": {
+            "fired": 12,
+            "declined": 24,
+            "reasons": {
+              "'arith.fdiv' is the trapping class": 4,
+              "loop-carried operand: the operation is per-iteration inside the body": 4,
+              "memory access 'load' is never hoisted": 4,
+              "region-final binding: the join resolves the name at the def": 4,
+              "result name re-bound inside the loop body": 8
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 5,
+          "dynamic_per_call": 32.0,
+          "top_sites": [
+            {
+              "pc": 71478,
+              "per_call": 20.0,
+              "text": "li s1, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_single_block_forward_kernel.py:12:1 ; op=150"
+            },
+            {
+              "pc": 75004,
+              "per_call": 5.0,
+              "text": "li t0, 4",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_single_block_forward_kernel.py:12:1 ; op=1161"
+            },
+            {
+              "pc": 75702,
+              "per_call": 5.0,
+              "text": "li t0, 4",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_single_block_forward_kernel.py:12:1 ; op=1351"
+            },
+            {
+              "pc": 71014,
+              "per_call": 1.0,
+              "text": "li t0, 4",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_single_block_forward_kernel.py:12:1 ; op=14"
+            },
+            {
+              "pc": 71020,
+              "per_call": 1.0,
+              "text": "li t2, 1",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_single_block_forward_kernel.py:12:1 ; op=16"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    },
+    "sm97": {
+      "case": "suite/dev/softmax_kernel_inner.py#[97]#float16",
+      "key": "25ddc4945177ac6f65953b0aa03de95f725d656323d513c91231820a0e6d79fe",
+      "identity": "0f95f3dbfca27263",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 13,
+            "stubs_declined": 10,
+            "stubs_removed": 3
+          },
+          "peephole_immfold": {
+            "declined_consumer": 6,
+            "declined_multi_use": 1,
+            "declined_range": 13,
+            "fired": 12
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 12,
+          "coalesce_declined_uncolored": 20,
+          "coalesce_fired": 38
+        },
+        "passes": {
+          "constprop": {
+            "fired": 3,
+            "declined": 36,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 32,
+              "region-final binding kept: the join resolves the name at the def": 1,
+              "uses remain at loop-carried sites: the fold changes nothing": 3
+            }
+          },
+          "cse": {
+            "fired": 39,
+            "declined": 8,
+            "reasons": {
+              "uses remain at loop-carried sites: the candidate's def stays": 8
+            }
+          },
+          "licm": {
+            "fired": 17,
+            "declined": 88,
+            "reasons": {
+              "'arith.fdiv' is the trapping class": 8,
+              "loop-carried operand: the operation is per-iteration inside the body": 32,
+              "memory access 'load' is never hoisted": 16,
+              "region-final binding: the join resolves the name at the def": 32
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 1,
+          "dynamic_per_call": 12.0,
+          "top_sites": [
+            {
+              "pc": 74224,
+              "per_call": 12.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_kernel_inner.py:12:1 ; op=884"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    },
+    "softmax": {
+      "case": "suite/perf/softmax_log.py#[4, 97]#float32",
+      "key": "b602bae0e3a4fd28565217351ecd44a6ff3119cab57b484d7147e6c54e7f0133",
+      "identity": "bd86701586144f8a",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 16,
+            "stubs_declined": 9,
+            "stubs_removed": 7
+          },
+          "peephole_immfold": {
+            "declined_consumer": 13,
+            "declined_multi_use": 1,
+            "declined_range": 40,
+            "fired": 10
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 22,
+          "coalesce_declined_uncolored": 19,
+          "coalesce_fired": 45
+        },
+        "passes": {
+          "constprop": {
+            "fired": 0,
+            "declined": 12,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 12
+            }
+          },
+          "copyprop": {
+            "fired": 0,
+            "declined": 8,
+            "reasons": {
+              "realize materialises broadcast extents as real": 8
+            }
+          },
+          "cse": {
+            "fired": 27,
+            "declined": 17,
+            "reasons": {
+              "uses remain at loop-carried sites: the candidate's def stays": 17
+            }
+          },
+          "licm": {
+            "fired": 26,
+            "declined": 52,
+            "reasons": {
+              "'arith.fdiv' is the trapping class": 4,
+              "loop-carried operand: the operation is per-iteration inside the body": 12,
+              "memory access 'load' is never hoisted": 12,
+              "region-final binding: the join resolves the name at the def": 24
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 1,
+          "dynamic_per_call": 128.0,
+          "top_sites": [
+            {
+              "pc": 74164,
+              "per_call": 128.0,
+              "text": "li t1, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/softmax_log.py:21:1 ; op=910"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    },
+    "synth": {
+      "case": "suite/dev/synthesis_kernel.py#[1, 4, 16, 64]#float32",
+      "key": "8cdd0ab2d39ca0d2fabb5172be1346f25b848afd5f82521269e8dba504679f95",
+      "identity": "98c5d74de997231c",
+      "counters": {
+        "emission": {
+          "peephole_branch": {
+            "cmp_declined": 0,
+            "cmp_fused": 54,
+            "stubs_declined": 31,
+            "stubs_removed": 23
+          },
+          "peephole_immfold": {
+            "declined_consumer": 46,
+            "declined_multi_use": 3,
+            "declined_range": 49,
+            "fired": 30
+          }
+        },
+        "allocation": {
+          "coalesce_declined_blocked": 258,
+          "coalesce_declined_uncolored": 602,
+          "coalesce_fired": 563
+        },
+        "passes": {
+          "constprop": {
+            "fired": 0,
+            "declined": 4,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 4
+            }
+          },
+          "copyprop": {
+            "fired": 0,
+            "declined": 4,
+            "reasons": {
+              "realize materialises broadcast extents as real": 4
+            }
+          },
+          "cse": {
+            "fired": 9,
+            "declined": 4,
+            "reasons": {
+              "uses remain at loop-carried sites: the candidate's def stays": 4
+            }
+          },
+          "licm": {
+            "fired": 20,
+            "declined": 32,
+            "reasons": {
+              "loop-carried operand: the operation is per-iteration inside the body": 4,
+              "memory access 'load' is never hoisted": 16,
+              "region-final binding: the join resolves the name at the def": 12
+            }
+          }
+        }
+      },
+      "declined_forms": {
+        "imm-fold:li+add-foldable": {
+          "sites": 3,
+          "dynamic_per_call": 13.0,
+          "top_sites": [
+            {
+              "pc": 71978,
+              "per_call": 8.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1 ; op=247"
+            },
+            {
+              "pc": 74812,
+              "per_call": 4.0,
+              "text": "li t0, 32",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1 ; op=985"
+            },
+            {
+              "pc": 71342,
+              "per_call": 1.0,
+              "text": "li t1, 1",
+              "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1 ; op=62"
+            }
+          ]
+        },
+        "branch-fuse:unfused-slt+branch": {
+          "sites": 0,
+          "dynamic_per_call": 0.0,
+          "top_sites": []
+        }
+      }
+    }
+  },
+  "ranking": [
+    {
+      "form": "imm-fold:li+add-foldable",
+      "sites": 24,
+      "dynamic_per_call": 3495.0,
+      "cases": {
+        "attn": 3072.0,
+        "fd2": 4.0,
+        "lindrop": 192.0,
+        "matmul16": 42.0,
+        "sm17": 32.0,
+        "sm97": 12.0,
+        "softmax": 128.0,
+        "synth": 13.0
+      }
+    },
+    {
+      "form": "branch-fuse:unfused-slt+branch",
+      "sites": 0,
+      "dynamic_per_call": 0.0,
+      "cases": {
+        "attn": 0.0,
+        "fd2": 0.0,
+        "lindrop": 0.0,
+        "matmul16": 0.0,
+        "sm17": 0.0,
+        "sm97": 0.0,
+        "softmax": 0.0,
+        "synth": 0.0
+      }
+    }
+  ],
+  "problems": [],
+  "ok": true
+}

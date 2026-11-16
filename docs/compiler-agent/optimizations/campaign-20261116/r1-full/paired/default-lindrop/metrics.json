@@ -1,0 +1,678 @@
+{
+  "schema": "a100c-matmul-metrics/v1",
+  "case": "suite/dev/linear_dropout_softmax_kernel.py#[16, 128, 128]#float16",
+  "threads": 1,
+  "seed": 30,
+  "steady_repeats": 5,
+  "artifact": {
+    "key": "e2ad8ed5e57cd61d9ff8de909414e5b9fc6bdba068ea8b4b2ea6587d48b46efd",
+    "sha256": "e139e2a7690742c5a34a9cb4fb14a0ca734ee99e9af0407af76e2bbc787878ee",
+    "identity": "836179f53bd909a0",
+    "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/e2ad8ed5e57cd61d9ff8de909414e5b9fc6bdba068ea8b4b2ea6587d48b46efd"
+  },
+  "environment": {
+    "qemu": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64",
+    "qemu_version": "qemu-riscv64 version 10.0.2",
+    "cpu": "max,vlen=1024,elen=64,vext_spec=v1.0",
+    "plugin": "/home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so"
+  },
+  "asm_join": {
+    "listing_instruction_rows": 2281,
+    "program_instructions": 2281,
+    "affine_offset": 70918,
+    "region": [
+      70918,
+      79278
+    ],
+    "byte_identity": true
+  },
+  "runs": {
+    "r1": {
+      "repeats": 1,
+      "exit_code": 0,
+      "wall_s": 0.381,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=docs/compiler-agent/optimizations/campaign-20261116/r1-full/paired/default-lindrop/counts.r1.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/e2ad8ed5e57cd61d9ff8de909414e5b9fc6bdba068ea8b4b2ea6587d48b46efd/operator_exec --bundle /tmp/a100-native-case-ogylvu0_/bundle.bin --threads 1 --repeats 1",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 1,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 3931276,
+            "items": 0
+          }
+        ],
+        "bundle_bytes": 43776
+      },
+      "total": 6329570,
+      "per_vcpu_totals": [
+        300624,
+        6028946,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 1653812,
+        "scalar-load": 603527,
+        "branch": 149525,
+        "scalar-store": 680473,
+        "vec-config": 964916,
+        "vec-mem": 219569,
+        "vec-arith": 2057457,
+        "system": 138,
+        "atomic": 153
+      }
+    },
+    "r2": {
+      "repeats": 6,
+      "exit_code": 0,
+      "wall_s": 1.722,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=docs/compiler-agent/optimizations/campaign-20261116/r1-full/paired/default-lindrop/counts.r2.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/e2ad8ed5e57cd61d9ff8de909414e5b9fc6bdba068ea8b4b2ea6587d48b46efd/operator_exec --bundle /tmp/a100-native-case-ogylvu0_/bundle.bin --threads 1 --repeats 6",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 6,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 3931550,
+            "items": 0
+          }
+        ],
+        "bundle_bytes": 43776
+      },
+      "total": 36954274,
+      "per_vcpu_totals": [
+        798888,
+        36155386,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 9613039,
+        "scalar-load": 3446276,
+        "branch": 749492,
+        "scalar-store": 3694803,
+        "vec-config": 5789211,
+        "vec-mem": 1316319,
+        "vec-arith": 12344737,
+        "system": 180,
+        "atomic": 217
+      }
+    }
+  },
+  "steady_state": {
+    "per_call_total": 6124940.8,
+    "init_total": 204629.2000000002,
+    "per_call_categories": {
+      "scalar-arith": 1607532.399999854,
+      "scalar-load": 577635.9999999587,
+      "branch": 129301.99999999632,
+      "scalar-store": 629021.3999999631,
+      "vec-config": 964859.0,
+      "vec-mem": 219350.0,
+      "vec-arith": 2057456.0,
+      "system": 33.999999999999986,
+      "atomic": 43.200000000000074
+    },
+    "indivisible_pc_deltas": 12075,
+    "note": "per-call = (repeats=1+R minus repeats=1)/R; indivisible deltas indicate run-to-run variation (e.g. barrier spin) and are kept as fractions"
+  },
+  "program_region": {
+    "origins_per_call": {
+      "frame": 14.0,
+      "spill": 33214.0,
+      "reload": 158515.0,
+      "scalar-mem": 964614.0,
+      "op:swext": 170.0,
+      "const-materialization": 816626.0,
+      "op:smul": 881.0,
+      "op:smove": 1154.0,
+      "branch": 112051.0,
+      "op:slt": 96.0,
+      "op:sxor": 16.0,
+      "op:sadd": 582912.0,
+      "vec-config": 964816.0,
+      "vec-arith": 1932256.0,
+      "vec-mem": 177728.0,
+      "op:vfwcvt": 41728.0,
+      "op:srl": 64.0,
+      "op:vunit_load": 16640.0,
+      "op:vmand": 24640.0,
+      "op:vpopc": 16512.0,
+      "op:vrgather": 16384.0,
+      "op:vfncvt": 25024.0,
+      "op:sdivu": 128.0,
+      "op:ssub": 128.0,
+      "op:vunit_store": 320.0,
+      "op:vfmacc": 832.0,
+      "control": 14.0
+    },
+    "opcodes_per_call": {
+      "frame": 14.0,
+      "sspill": 446.0,
+      "sreload": 92979.0,
+      "sload": 440133.0,
+      "swext": 170.0,
+      "sconst": 816626.0,
+      "smul": 881.0,
+      "smove": 1154.0,
+      "br": 16913.0,
+      "brc": 95138.0,
+      "slt": 96.0,
+      "sxor": 16.0,
+      "sadd": 582912.0,
+      "vsetvli": 964816.0,
+      "vid": 99328.0,
+      "vbinx": 239904.0,
+      "vstoreix": 85504.0,
+      "s2v": 152224.0,
+      "sstore": 524481.0,
+      "vfwcvt": 41728.0,
+      "vmovv": 67264.0,
+      "srl": 64.0,
+      "vloadix": 92224.0,
+      "vbin": 148208.0,
+      "vcmp": 58272.0,
+      "vmovmask": 42656.0,
+      "vsel": 42208.0,
+      "vunit_load": 16640.0,
+      "vmand": 24640.0,
+      "vspill": 32768.0,
+      "vreload": 65536.0,
+      "vwaddx0": 16640.0,
+      "vextract": 540880.0,
+      "vpopc": 16512.0,
+      "vrgather": 16384.0,
+      "vslidedn": 524288.0,
+      "vfncvt": 25024.0,
+      "sdivu": 128.0,
+      "ssub": 128.0,
+      "vunit_store": 320.0,
+      "vunary": 256.0,
+      "vred": 128.0,
+      "vfmacc": 832.0,
+      "ret": 14.0
+    },
+    "spill_traffic": {
+      "spill_instructions": 33214.0,
+      "reload_instructions": 158515.0,
+      "spill_bytes_model": 1183216.0,
+      "reload_bytes_model": 3103128.0,
+      "bytes_model_note": "scalar=8B; vector=VLEN/8*lmul at vlmax"
+    },
+    "vsetvli": {
+      "static": {
+        "e32,m1": 82,
+        "e64,m2": 65,
+        "e16,m1": 74,
+        "e8,m1": 2
+      },
+      "dynamic_call": 964816.0
+    },
+    "static": {
+      "instructions": 2281,
+      "frame_bytes": 384,
+      "saved_regs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "spill_slots": 19,
+      "spilled_values": 19,
+      "gprs_used": 25,
+      "vector_regs_used": 22,
+      "vector_bytes_used": 2816
+    }
+  },
+  "runtime_region_per_call": {
+    "_PROCEDURE_LINKAGE_TABLE_": 21.0,
+    "main": 32767.0,
+    "operator_entry": 137696.0,
+    "a100rt_worker_main": 12.0,
+    "a100rt_pool_call": 25.0
+  },
+  "loader_unknown_per_call": 127235.9999999859,
+  "hot_pcs_per_call": [
+    {
+      "pc": 127944310280388,
+      "per_call": 9337.0,
+      "mnemonic": "bgtu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280384,
+      "per_call": 9337.0,
+      "mnemonic": "addi",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280382,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280380,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280378,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280376,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280374,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280372,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280370,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 127944310280368,
+      "per_call": 9337.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 73208,
+      "per_call": 8224.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=700",
+      "text": "blt s1, t0, .Lchunk15_body  # [op700] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1"
+    },
+    {
+      "pc": 73206,
+      "per_call": 8224.0,
+      "mnemonic": "lui",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=698",
+      "text": "li t0, 8192  # [op698] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1"
+    },
+    {
+      "pc": 75870,
+      "per_call": 8192.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20 ; op=1498",
+      "text": "blt t0, s1, .Lkrrows20.body  # [op1498] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20"
+    },
+    {
+      "pc": 75866,
+      "per_call": 8192.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20 ; op=1496",
+      "text": "addi t1, t1, 512  # [op1496] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20"
+    },
+    {
+      "pc": 75864,
+      "per_call": 8192.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20 ; op=1494",
+      "text": "addi t0, t0, 1  # [op1494] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20"
+    },
+    {
+      "pc": 75860,
+      "per_call": 8192.0,
+      "mnemonic": "vfadd.vv",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbin",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20 ; op=1492",
+      "text": "vfadd.vv v1, v1, v2  # [op1492] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20"
+    },
+    {
+      "pc": 75856,
+      "per_call": 8192.0,
+      "mnemonic": "vle32.v",
+      "region": "program",
+      "origin": "op:vunit_load",
+      "opcode": "vunit_load",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20 ; op=1491",
+      "text": "vle32.v v2, 0(t1)  # [op1491] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20"
+    },
+    {
+      "pc": 75852,
+      "per_call": 8192.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20 ; op=1490",
+      "text": "vsetvli t5, x0, e32, m1, ta,ma  # [op1490] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:20"
+    },
+    {
+      "pc": 75756,
+      "per_call": 8192.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=1460",
+      "text": "blt s1, t0, .Lchunk18_body  # [op1460] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1"
+    },
+    {
+      "pc": 75754,
+      "per_call": 8192.0,
+      "mnemonic": "lui",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=1458",
+      "text": "li t0, 8192  # [op1458] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1"
+    },
+    {
+      "pc": 75750,
+      "per_call": 8192.0,
+      "mnemonic": "addw",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=1457",
+      "text": "addw s1, s1, t0  # [op1457] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1"
+    },
+    {
+      "pc": 75746,
+      "per_call": 8192.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1 ; op=1456",
+      "text": "addi a5, a5, 32  # [op1456] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:25:1"
+    },
+    {
+      "pc": 75742,
+      "per_call": 8192.0,
+      "mnemonic": "vsuxei64.v",
+      "region": "program",
+      "origin": "vec-mem",
+      "opcode": "vstoreix",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1454",
+      "text": "vsuxei64.v v1, (t1), v2  # [op1454] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75738,
+      "per_call": 8192.0,
+      "mnemonic": "vmv.v.v",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vmovv",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1453",
+      "text": "vmv.v.v v1, v4  # [op1453] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75734,
+      "per_call": 8192.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1452",
+      "text": "vsetvli a6, x0, e32, m1, ta,ma  # [op1452] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75730,
+      "per_call": 8192.0,
+      "mnemonic": "vfwcvt.f.f.v",
+      "region": "program",
+      "origin": "op:vfwcvt",
+      "opcode": "vfwcvt",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1451",
+      "text": "vfwcvt.f.f.v v4, v1  # [op1451] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75728,
+      "per_call": 8192.0,
+      "mnemonic": "add",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1449",
+      "text": "add t1, t1, a6  # [op1449] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75724,
+      "per_call": 8192.0,
+      "mnemonic": "ld",
+      "region": "program",
+      "origin": "scalar-mem",
+      "opcode": "sload",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1448",
+      "text": "ld t1, 16(t1)  # [op1448] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75720,
+      "per_call": 8192.0,
+      "mnemonic": "lui",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1447",
+      "text": "li a6, 368640  # [op1447] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75716,
+      "per_call": 8192.0,
+      "mnemonic": "vfncvt.f.f.w",
+      "region": "program",
+      "origin": "op:vfncvt",
+      "opcode": "vfncvt",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1444",
+      "text": "vfncvt.f.f.w v1, v4  # [op1444] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75712,
+      "per_call": 8192.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1443",
+      "text": "vsetvli x0, t0, e16, m1, ta,ma  # [op1443] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75708,
+      "per_call": 8192.0,
+      "mnemonic": "vmv.v.v",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vmovv",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1442",
+      "text": "vmv.v.v v4, v1  # [op1442] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75704,
+      "per_call": 8192.0,
+      "mnemonic": "vfmul.vv",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbin",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1441",
+      "text": "vfmul.vv v1, v1, v4  # [op1441] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75700,
+      "per_call": 8192.0,
+      "mnemonic": "vmv.v.v",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vmovv",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1440",
+      "text": "vmv.v.v v4, v6  # [op1440] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75696,
+      "per_call": 8192.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1439",
+      "text": "vsetvli a6, x0, e32, m1, ta,ma  # [op1439] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75692,
+      "per_call": 8192.0,
+      "mnemonic": "vfwcvt.f.f.v",
+      "region": "program",
+      "origin": "op:vfwcvt",
+      "opcode": "vfwcvt",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1438",
+      "text": "vfwcvt.f.f.v v6, v4  # [op1438] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75688,
+      "per_call": 8192.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1437",
+      "text": "vsetvli x0, t0, e16, m1, ta,ma  # [op1437] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75684,
+      "per_call": 8192.0,
+      "mnemonic": "vmv.v.v",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vmovv",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1436",
+      "text": "vmv.v.v v1, v6  # [op1436] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75680,
+      "per_call": 8192.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1435",
+      "text": "vsetvli a6, x0, e32, m1, ta,ma  # [op1435] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    },
+    {
+      "pc": 75676,
+      "per_call": 8192.0,
+      "mnemonic": "vfwcvt.f.f.v",
+      "region": "program",
+      "origin": "op:vfwcvt",
+      "opcode": "vfwcvt",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27 ; op=1434",
+      "text": "vfwcvt.f.f.v v6, v1  # [op1434] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py:54:27"
+    }
+  ],
+  "problems": []
+}
