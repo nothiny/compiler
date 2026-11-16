@@ -63,6 +63,14 @@ full evidence.
   count), family-wide effect.
 - **Vector polynomial math** (vmath rounds): per-(fn, sew) structural dispatch
   replacing per-element libm calls, with a libm rollback switch.
+- **The third-peephole canonicalization question** (standing rule, post
+  imm-fold): the emitter carries five+ peepholes (branch-fuse, imm-fold,
+  superseded-setter, dead-li, x0-dst), each cleaning a non-canonical form an
+  earlier stage emitted; the s2v CSE fixed the same disease at the source
+  (three construction sites re-splatting one shared constant → one
+  (bits, type, active-region) cache key). The third peephole over one form
+  family triggers the question: is there a single earlier point that emits
+  the canonical form once, so the peepholes collapse?
 
 ## Techniques that failed, and why (do not retry unchanged)
 

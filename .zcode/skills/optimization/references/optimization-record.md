@@ -65,6 +65,12 @@ regressions, confidence limits and measured scope. If execution was unavailable,
 mark verification outstanding. Distinguish a successful port from a demonstrated
 performance improvement; old measurements prove neither for a new compiler.
 
+When a dynamic-weighted site census predicted the outcome, record the
+calibration row — predicted vs measured, per case — so the census's error bar
+is itself tracked across rounds: it is an acceptance instrument only while
+its calibration holds (the immediate-fold round is the first data point,
+within 0.08 points).
+
 ### Good practices and bad practices
 
 Examine both compiler architecture and concrete data structures encountered in

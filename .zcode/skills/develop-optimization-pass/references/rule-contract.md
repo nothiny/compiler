@@ -26,7 +26,12 @@ round's RECORD.md under "Transformation and reuse contract".
    when legality holds" is acceptable only for pure instruction removal with
    no pressure/layout side effects; anything that can perturb register
    allocation, block layout or cache identity needs a measured or bounded
-   argument, and a refusal when the argument does not hold.
+   argument, and a refusal when the argument does not hold. The pass's own
+   compile-time cost is part of this field: state the compile-time delta on
+   the heaviest identity (cold compile, the gdn2 [17] pattern — the scan's
+   per-case budget sits AT the heaviest identities' compile time, and two
+   rounds learned this only from full-input TIMEOUTs: the O(branches×lines)
+   referent rescan, the unconditional verify_module).
 5. **Refusal conditions** — the complement of 2+4: every shape where the rule
    declines and keeps the original form. Refusals must be *observable*
    (a declined counter with the unmet condition, or an annotation), because a
@@ -39,7 +44,12 @@ round's RECORD.md under "Transformation and reuse contract".
 7. **Placement** — the pipeline position (which IR, which stage, before/after
    which consumers) and *why that is the first position that can see the
    pattern*. If an earlier stage could match it, the later placement needs a
-   reason (e.g. the value only exists after allocation).
+   reason (e.g. the value only exists after allocation). Name the existing
+   switches that share your layer and how you measured with each toggled:
+   the compare+branch walk-back rides the deferral switch, the rotation
+   changed the allocator's coloring, the splat CSE's live ranges perturbed
+   flash_decode — an interaction you did not measure is a surprise you
+   scheduled.
 
 ## Proof mechanisms available in this repo
 

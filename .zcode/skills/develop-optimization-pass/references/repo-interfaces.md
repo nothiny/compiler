@@ -132,7 +132,11 @@ change that case's emission; cross-check it against the paired numbers
 before claiming a dynamic effect (the small paired cases carry the ±~1%
 noise envelope; the matmul16 EDGE_RELOAD smoke on 2026-11-16 found both
 streams identical while the round's table carried a -1.14% "def delta"
-inside that envelope). Exit code 0 means every executed step's gate held.
+inside that envelope). Census also reports each config's compile time with
+its cache-hit flags (comparable only when both entries were built in the
+same session; the binding compile-time check for a rule remains a cold
+compile of the heaviest identity — the gdn2 pattern). Exit code 0 means
+every executed step's gate held.
 Full-set runs with correctness/paired are long: run them detached per the
 long-command rule and poll `verdict.json`.
 

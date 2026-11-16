@@ -62,7 +62,9 @@ Load the references you need, not all of them at once:
    peephole. The emitter peephole is legitimate only for costs created at or
    after allocation (e.g. the physical-register form); a cost visible in MIR
    belongs upstream. State why the chosen layer is the first one that can see
-   the pattern. Architecture-contract changes (new IR ops, new pipeline stages,
+   the pattern, and which existing switches share that layer — each is an
+   interaction to measure, not to discover (the walk-back rides the deferral
+   switch; the rotation recolored the allocator). Architecture-contract changes (new IR ops, new pipeline stages,
    new declared passes) require the recorded DesignIssue route and fresh
    independent review — see AGENTS.md; do not slip them in as "implementation".
 4. **Implement with the established controls.** One behavior switch
@@ -108,5 +110,8 @@ Load the references you need, not all of them at once:
   "improvement".
 - Declined is a first-class outcome: each refusal condition must be observable
   (counter or annotation), so a future round can widen it deliberately.
+- The third peephole over one form family triggers the canonicalization
+  question — a single earlier point that emits the canonical form once.
+  Peephole count is a signal, not a trophy.
 - Never present a plan, a scaffold, or a generated artifact as a done
   optimization. Executed-and-compared or not done.
