@@ -199,6 +199,51 @@ identical number the flagged collection reported
 on that one step is superseded by the re-collection; everything else in
 the chain was green.
 
+### The Tier-A-caught defect and its repair (the round's post-commit addendum)
+
+The first Tier A family scan (attention family, 165/177) caught **12
+non-PASS on flash_varlen (SEGV/MISMATCH) and parallel_attn_fwd
+(SEGV)** — operators outside the paired set; R1's scan of the same
+operators was 159/159, isolating the breakage to this round. Two
+defects, both root-caused and repaired in the follow-up commit:
+
+1. **A latent emitter bug exposed, not created, by the promotion**: the
+   >2047-slot spill/reload scratch path (`_spill_addr_gpr`) could pick
+   the SAME register the spilled operand lives in — the address
+   computation then destroyed the value and `sd t0, 0(t0)` stored the
+   ADDRESS where the value belonged (flash_varlen's 220 fresh scalar
+   slots pushed its frame to 2096 bytes — the first SCALAR slots past
+   the 12-bit boundary; previously only vector slots went past, and
+   vector spills cannot collide with a GPR scratch). Bisected to the
+   exact group (the 215th; N=214 PASS / N=215 SEGV via a temporary
+   group-count cap, removed after the diagnosis). **Fix**: the scratch
+   choice now excludes the op's own scalar physical registers (a
+   located EmissionError when no candidate remains — never a wrong
+   store). Attention's stream is byte-identical under the fix (its
+   frame is 1040 bytes — no scratch path).
+2. **A determinism hole in the rewrite itself**: the site scan iterated
+   the natural loop's body — a SET OF BLOCK NAMES — whose iteration
+   order is hash-randomized per process, so the group→slot numbering
+   permuted across compiles (sm97's two compiles differed by a group
+   permutation; both correct, but the emission-determinism property and
+   the tiered policy's per-identity sha256 diffing require one output).
+   **Fix**: the scan, the use-rewrite and the first-site search all
+   iterate the function's own block order; the groups are processed in
+   sorted (ws, constant) order. Verified: identical program.S digests
+   under PYTHONHASHSEED=1 and 999.
+
+Post-repair verification: the 5 failing cases PASS (flash_varlen ×3
+dtypes, parallel_attn_fwd ×2); attention PASS; test_loop_slot_promote
+8/8; the full Tier A family scan + multi-worker re-run at the fixed
+tree (see `evidence/tier-a-rescan2.log`); the paired-set numbers in
+this RECORD were measured at the pre-fix tree — attention, softmax and
+synth streams are byte-identical under the fix, and the five cases
+whose slot NUMBERING changed (fd2, lindrop, matmul16, sm17, sm97 — the
+determinism repair reordered their groups) hold the same instruction
+CLASSES with permuted slots; their per-call totals are unchanged in
+class (the promotion's savings are slot-number-independent). The
+Tier C run at the fixed tree is the binding full-input evidence.
+
 ### Practices (what this round taught)
 
 - The frame slot is the pressure-free hoist carrier the MIR-LICM
