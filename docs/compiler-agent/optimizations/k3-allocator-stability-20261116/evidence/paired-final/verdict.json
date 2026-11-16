@@ -1,0 +1,218 @@
+{
+  "schema": "a100c-candidate-evaluation/v1",
+  "switch": "A100C_MIRPASS_PRED",
+  "switch_value": "on",
+  "steps": [
+    "paired"
+  ],
+  "git": {
+    "head": "20ac647d7eb208c58e6f6e9e24027e491c201b46",
+    "dirty_files": 4,
+    "dirty": true
+  },
+  "cases": {
+    "attn": {
+      "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 14460523.8,
+            "program_region_total": 13264547.0,
+            "identity": "f0cf25b0701c3d2b",
+            "evidence": "/tmp/hint-paired/paired/default-attn/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 14188651.8,
+            "program_region_total": 12992675.0,
+            "identity": "f0cf25b0701c3d2b",
+            "evidence": "/tmp/hint-paired/paired/switched-attn/metrics.json"
+          }
+        },
+        "default_per_call": 14460523.8,
+        "default_program_region": 13264547.0,
+        "round_delta_vs_baseline": -2.442,
+        "rule_marginal_default_vs_switched": 1.916,
+        "rule_marginal_program_region": 2.093,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    },
+    "fd2": {
+      "id": "suite/perf/flash_decode.py#[2, 2, 32, 32]#bfloat16",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 104971.4,
+            "program_region_total": 79028.0,
+            "identity": "a876066ac73abdbd",
+            "evidence": "/tmp/hint-paired/paired/default-fd2/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 103916.2,
+            "program_region_total": 78004.0,
+            "identity": "a876066ac73abdbd",
+            "evidence": "/tmp/hint-paired/paired/switched-fd2/metrics.json"
+          }
+        },
+        "default_per_call": 104971.4,
+        "default_program_region": 79028.0,
+        "round_delta_vs_baseline": -1.534,
+        "rule_marginal_default_vs_switched": 1.015,
+        "rule_marginal_program_region": 1.313,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    },
+    "lindrop": {
+      "id": "suite/dev/linear_dropout_softmax_kernel.py#[16, 128, 128]#float16",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 6542057.0,
+            "program_region_total": 6304677.0,
+            "identity": "836179f53bd909a0",
+            "evidence": "/tmp/hint-paired/paired/default-lindrop/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 6499792.6,
+            "program_region_total": 6262421.0,
+            "identity": "836179f53bd909a0",
+            "evidence": "/tmp/hint-paired/paired/switched-lindrop/metrics.json"
+          }
+        },
+        "default_per_call": 6542057.0,
+        "default_program_region": 6304677.0,
+        "round_delta_vs_baseline": -1.028,
+        "rule_marginal_default_vs_switched": 0.65,
+        "rule_marginal_program_region": 0.675,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    },
+    "matmul16": {
+      "id": "suite/perf/matmul.py#[16, 16, 16]#float16",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 22368.0,
+            "program_region_total": 14388.0,
+            "identity": "3ab9bd6fdfd1aee1",
+            "evidence": "/tmp/hint-paired/paired/default-matmul16/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 21954.0,
+            "program_region_total": 14239.0,
+            "identity": "3ab9bd6fdfd1aee1",
+            "evidence": "/tmp/hint-paired/paired/switched-matmul16/metrics.json"
+          }
+        },
+        "default_per_call": 22368.0,
+        "default_program_region": 14388.0,
+        "round_delta_vs_baseline": 1.28,
+        "rule_marginal_default_vs_switched": 1.886,
+        "rule_marginal_program_region": 1.046,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    },
+    "sm17": {
+      "id": "suite/dev/softmax_single_block_forward_kernel.py#[20, 17]#float16",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 71604.6,
+            "program_region_total": 59437.0,
+            "identity": "204b7e0bce1c5376",
+            "evidence": "/tmp/hint-paired/paired/default-sm17/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 70529.4,
+            "program_region_total": 58345.0,
+            "identity": "204b7e0bce1c5376",
+            "evidence": "/tmp/hint-paired/paired/switched-sm17/metrics.json"
+          }
+        },
+        "default_per_call": 71604.6,
+        "default_program_region": 59437.0,
+        "round_delta_vs_baseline": -1.992,
+        "rule_marginal_default_vs_switched": 1.524,
+        "rule_marginal_program_region": 1.872,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    },
+    "sm97": {
+      "id": "suite/dev/softmax_kernel_inner.py#[97]#float16",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 7959.4,
+            "program_region_total": 6266.0,
+            "identity": "0f95f3dbfca27263",
+            "evidence": "/tmp/hint-paired/paired/default-sm97/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 7876.0,
+            "program_region_total": 6191.0,
+            "identity": "0f95f3dbfca27263",
+            "evidence": "/tmp/hint-paired/paired/switched-sm97/metrics.json"
+          }
+        },
+        "default_per_call": 7959.4,
+        "default_program_region": 6266.0,
+        "round_delta_vs_baseline": -2.118,
+        "rule_marginal_default_vs_switched": 1.059,
+        "rule_marginal_program_region": 1.211,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    },
+    "softmax": {
+      "id": "suite/perf/softmax_log.py#[4, 97]#float32",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 117724.0,
+            "program_region_total": 89813.0,
+            "identity": "bd86701586144f8a",
+            "evidence": "/tmp/hint-paired/paired/default-softmax/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 117948.0,
+            "program_region_total": 90037.0,
+            "identity": "bd86701586144f8a",
+            "evidence": "/tmp/hint-paired/paired/switched-softmax/metrics.json"
+          }
+        },
+        "default_per_call": 117724.0,
+        "default_program_region": 89813.0,
+        "round_delta_vs_baseline": -1.141,
+        "rule_marginal_default_vs_switched": -0.19,
+        "rule_marginal_program_region": -0.249,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    },
+    "synth": {
+      "id": "suite/dev/synthesis_kernel.py#[1, 4, 16, 64]#float32",
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 199359.0,
+            "program_region_total": 131802.0,
+            "identity": "98c5d74de997231c",
+            "evidence": "/tmp/hint-paired/paired/default-synth/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 195975.0,
+            "program_region_total": 128726.0,
+            "identity": "98c5d74de997231c",
+            "evidence": "/tmp/hint-paired/paired/switched-synth/metrics.json"
+          }
+        },
+        "default_per_call": 199359.0,
+        "default_program_region": 131802.0,
+        "round_delta_vs_baseline": -1.985,
+        "rule_marginal_default_vs_switched": 1.727,
+        "rule_marginal_program_region": 2.39,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    }
+  },
+  "problems": [],
+  "seconds": 152.4,
+  "ok": true
+}

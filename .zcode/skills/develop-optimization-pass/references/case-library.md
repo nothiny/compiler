@@ -121,11 +121,25 @@ full evidence.
   shape can shift coloring decisions — measure the paired set, watch the
   spill/reload counters, and record allocation-perturbation regressions
   honestly (softmax_log +0.86% and +2.05% classes exist in the records).
+  **RESOLVED (allocator-stability round, 2026-11-16)**: the perturbation
+  class was candidate-order freedom, not interference — a branch arg and its
+  position-matched target param have no interference edge (params are defs
+  at their own block entry, so they are never live-in there), so a
+  coalescing preference in the greedy candidate order (back-edge buddies
+  first, every legality check still gating) removes it: attention dynamic
+  mv -61% / j -72% at the final default, all 8 paired cases -1.07..-2.93%
+  program-region, and the loop rotation's marginal flipped from +0.04% to
+  -1.49% aggregate (default ON since). The residue (chunk9/18 ~1 mv/iter)
+  is measured declined-blocked traffic. Attribution before design: the
+  per-pc mnemonic×block join (stubs attributed to themselves) reproduced
+  the +120,320/-94,720 table to the instruction and disproved the
+  plausible "interference forced by the rotated shape" story in one table.
 - Known open leads at the last round's close — status after the 2026-11-16
   cross-round retrospective (design-retrospectives/cross-round-retrospective-
   20261116.md): the allocator's stability/coalescing under CFG-shape changes
-  REMAINS the #1 lead (the rotation's opt-in blocker: attention +101k mv on a
-  -94.7k j win) and the recommended first attack of the next round; the ~649k
+  ~~REMAINS the #1 lead~~ **CLOSED by the allocator-stability round** (the
+  arg<->param coalescing preference, default on; the rotation's blocker
+  removed and the pass promoted to default on); the ~649k
   reload boundary is RESOLVED (no defect — the r9/r10 reloads are the guard
   blocks' own block-scoped reloads, the "inside chunk9_body" reading was a
   block-membership tooling artifact, and the guard predicate then deleted

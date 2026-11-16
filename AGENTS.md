@@ -102,7 +102,7 @@ re-render, never this block.
 - `a100c/ir/mir.py` — MIR representation (CFG with block parameters, virtual registers, vsetvli regions, masked memory ops, IME tile ops with operand contract, worker partition and stage structure) and its verifier incl. IME legality
 - `a100c/ir/dump.py` — per-stage textual dumps with source attribution; per-pass trace counters; determinism of dumps
 - `a100c/passes/pipeline.py` — pass pipeline registration, ordering, per-pass switches; the basic optimizations run in the normal pipeline
-- `a100c/passes/mir_optimize.py` — MIR-CFG loop analysis and the mir-optimize stage's passes: mir-loop-predicate, the counted/while-loop rotation (opt-in, A100C_MIRPASS_PRED=on) -- head-test loops become guarded do-while loops under structural legality (unique preheader, single body block, the head's ops exactly the condition computation, identity true-args and substitutable false-args); the unwired mir-licm machinery stays recorded as the measured-negative design
+- `a100c/passes/mir_optimize.py` — MIR-CFG loop analysis and the mir-optimize stage's passes: mir-loop-predicate, the counted/while-loop rotation (DEFAULT ON since the allocator-stability round; A100C_MIRPASS_PRED=off restores the head-test form) -- head-test loops become guarded do-while loops under structural legality (unique preheader, single body block, the head's ops exactly the condition computation, identity true-args and substitutable false-args); the unwired mir-licm machinery stays recorded as the measured-negative design
 - `a100c/passes/analyses.py` — shared analysis owner: dominance, liveness, loop structure, memory effects, with a declared invalidation contract
 - `a100c/passes/cse.py` — common subexpression elimination under availability and effect/alias proofs
 - `a100c/passes/dce.py` — dead code elimination preserving observable stores, atomics, synchronization and stage effects
@@ -120,7 +120,7 @@ re-render, never this block.
 - `a100c/backend/repertoire.py` — declared instruction repertoire as data (RVV, IME smt.* with constraints and recorded absences, scalar RV64); adding an operation is a table edit
 - `a100c/backend/legalize.py` — legalisation: expressible-but-illegal MIR forms rewritten to legal sequences; guarantees post-state is inside the declared repertoire
 - `a100c/backend/select.py` — one generic constraint-checked matcher over the repertoire table; no entry means a located refusal
-- `a100c/backend/allocate.py` — GPR and vector-register allocation from real liveness over the real CFG; 32x128B vector budget; IME group parity; compiler-owned spill/split with stack slots
+- `a100c/backend/allocate.py` — GPR and vector-register allocation from real liveness over the real CFG; 32x128B vector budget; IME group parity; the arg<->param coalescing preference in the greedy coloring (back-edge buddies first, every interference/avoid/span check still gating; A100C_ARG_COALESCE=off restores the unhinted order); compiler-owned spill/split with stack slots
 - `a100c/backend/emit.py` — mechanical program-level assembly emission (entry, bundle binding, native grid evaluation, worker range loops, stages, constants, workspace); traceable to selected MIR ops
 - `a100c/driver.py` — pipeline orchestration and the artifact cache keyed by every bound dependency (specialization identity, compiler revision, target model, options, argument-layout version)
 - `a100c/factory.py` — A100_COMPILER_FACTORY entry: compile_case(case) -> ExecutableArtifact per the a100_support/native_device.py protocol
@@ -255,9 +255,9 @@ Further transformations belong to lowering or pass stages; do not add a fourth p
   - ir: mir/v1
   - stage: mir-optimize
   - optional: True
-  - switch: A100C_MIRPASS_PRED=on
+  - switch: A100C_MIRPASS_PRED=off
   - trace_counter: pass.mir-loop-predicate.rotated
-  - profitability: opt-in (default off): the structural win -- one branch per iteration instead of the head-test pair plus the back-edge jump (attention's j class -94.7k/call) -- is offset on allocation-pressure-heavy cases by the coloring perturbation of the changed CFG (attention +101k mv/call, net +0.04%); low-pressure cases net positive (softmax -0.58%, synth -0.36%); declines keep the head-test form on any unmet structural condition
+  - profitability: default on since the allocator-stability round (the arg<->param coalescing preference removed the coloring perturbation that kept it opt-in): one branch per iteration instead of the head-test pair plus the back-edge jump (attention's j class -94.7k/call), with the rotated back edge coalesced free -- the pass's marginal on the coalescing allocator measures -1.49% aggregate per-call on the 8-case paired set (attention -1.88%, matmul16 -1.85%; softmax_log +0.19% inside its noise envelope; program-region marginals -0.67..-2.39% on 7/8), on top of the preference's own -2.00% default-configuration aggregate; the pre-flip record (opt-in, net +0.04% on the unhinted coloring) stays in the loop-rotation round's RECORD; declines keep the head-test form on any unmet structural condition
   - tests: ['a100c/tests/test_mir_passes.py']
 
 ## Declared verification

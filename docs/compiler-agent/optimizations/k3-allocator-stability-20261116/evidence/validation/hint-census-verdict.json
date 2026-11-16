@@ -1,0 +1,3221 @@
+{
+  "schema": "a100c-candidate-evaluation/v1",
+  "switch": "A100C_MIRPASS_PRED",
+  "switch_value": "on",
+  "steps": [
+    "census"
+  ],
+  "git": {
+    "head": "20ac647d7eb208c58e6f6e9e24027e491c201b46",
+    "dirty_files": 4,
+    "dirty": true
+  },
+  "cases": {
+    "attn": {
+      "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+      "census": {
+        "case": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+        "default": {
+          "key": "c5fed19d75e6240c5f51a3f1703a82430a04da3754b13fefda2d51d6825457cf",
+          "identity": "f0cf25b0701c3d2b",
+          "sha256": "f61fc50cb93bcd012ec748aea51d534b07fabcc8a736c9247cf62ed576330229",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 1920,
+          "emission": {
+            "emitted_lines": 214,
+            "frame_bytes": 576,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 26,
+              "stubs_declined": 1,
+              "stubs_removed": 25
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 27,
+            "vregs_assigned": 10
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 108,
+            "coalesce_declined_uncolored": 1733,
+            "coalesce_fired": 794,
+            "frame_bytes": 480,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 27,
+            "spilled_values": 27,
+            "vector_bytes_used": 1280,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 10
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/c5fed19d75e6240c5f51a3f1703a82430a04da3754b13fefda2d51d6825457cf",
+          "header": [
+            "# a100c emitted program: attention_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py",
+            "# specialization identity: f0cf25b0701c3d2b",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: 3aca8bee6fffa2c6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1356,
+          "passes": {
+            "constprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul"
+              ]
+            },
+            "copyprop": {
+              "declined": 2,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 2
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c112",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "switched": {
+          "key": "730acd4376e3942aa9d76ef476975a4c6368e88a07a6152b420895efc1971dde",
+          "identity": "f0cf25b0701c3d2b",
+          "sha256": "b9f3bd2c14639c6baac0767d83cb9761f2a24c5d8037870605f85bcfe8f93ae8",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 1947,
+          "emission": {
+            "emitted_lines": 245,
+            "frame_bytes": 576,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 49,
+              "stubs_declined": 26,
+              "stubs_removed": 23
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 27,
+            "vregs_assigned": 10
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 682,
+            "coalesce_declined_uncolored": 1589,
+            "coalesce_fired": 2078,
+            "frame_bytes": 480,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 27,
+            "spilled_values": 27,
+            "vector_bytes_used": 1280,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 10
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/730acd4376e3942aa9d76ef476975a4c6368e88a07a6152b420895efc1971dde",
+          "header": [
+            "# a100c emitted program: attention_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py",
+            "# specialization identity: f0cf25b0701c3d2b",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: 3aca8bee6fffa2c6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1412,
+          "passes": {
+            "constprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul"
+              ]
+            },
+            "copyprop": {
+              "declined": 2,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 2
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c112",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 754,
+          "added_lines": 810,
+          "removed_mnemonics": {
+            "li": 152,
+            "add": 97,
+            "vsetvli": 63,
+            "j": 62,
+            "ld": 61,
+            "vmv.v.x": 33,
+            "(label)": 32,
+            "mv": 31,
+            "blt": 26,
+            "addw": 21,
+            "vmul.vx": 19,
+            "vluxei64.v": 18
+          },
+          "added_mnemonics": {
+            "li": 161,
+            "add": 97,
+            "ld": 75,
+            "j": 64,
+            "vsetvli": 63,
+            "blt": 49,
+            "mv": 38,
+            "(label)": 34,
+            "vmv.v.x": 33,
+            "addw": 21,
+            "vmul.vx": 19,
+            "vluxei64.v": 18
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "addiw a4, t1, 0"
+              ],
+              "switched": [
+                "addiw a3, t1, 0"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "vmv.x.s a5, v1"
+              ],
+              "switched": [
+                "vmv.x.s a4, v1"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "addiw a6, t1, 0"
+              ],
+              "switched": [
+                "addiw a5, t1, 0"
+              ]
+            },
+            {
+              "tag": "insert",
+              "default": [],
+              "switched": [
+                "addiw a6, t1, 0",
+                "ld t1, 0(t0)",
+                "ld t1, 8(t1)",
+                "ld t1, 120(t1)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "ld t1, 120(t1)"
+              ],
+              "switched": [
+                "ld t1, 136(t1)"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fd2": {
+      "id": "suite/perf/flash_decode.py#[2, 2, 32, 32]#bfloat16",
+      "census": {
+        "case": "suite/perf/flash_decode.py#[2, 2, 32, 32]#bfloat16",
+        "default": {
+          "key": "b4ef397fee51f18368e02441e9f945cf4bccc522798275518a1ba02c67d8b12b",
+          "identity": "a876066ac73abdbd",
+          "sha256": "d618d5c163054a9851315e894ba0a0dda645f421e080593018e35b8c81e4204b",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 2330,
+          "emission": {
+            "emitted_lines": 358,
+            "frame_bytes": 512,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 26,
+              "stubs_declined": 1,
+              "stubs_removed": 25
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 18,
+            "vregs_assigned": 22
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 126,
+            "coalesce_declined_uncolored": 1400,
+            "coalesce_fired": 642,
+            "frame_bytes": 416,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 18,
+            "spilled_values": 18,
+            "vector_bytes_used": 2816,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 22
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/b4ef397fee51f18368e02441e9f945cf4bccc522798275518a1ba02c67d8b12b",
+          "header": [
+            "# a100c emitted program: flash_decode_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/flash_decode.py",
+            "# specialization identity: a876066ac73abdbd",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: 1e8f0a6d40cf84b7",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1697,
+          "passes": {
+            "constprop": {
+              "declined": 16,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16
+              },
+              "rewrites": [
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 4
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 11,
+              "reasons": {},
+              "rewrites": [
+                "cse arange: 1 use(s) -> ar",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c231",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse arith.mul: 1 use(s) -> mul"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 3,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce const",
+                "dce broadcast"
+              ]
+            },
+            "licm": {
+              "declined": 48,
+              "enabled": true,
+              "fired": 14,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16,
+                "memory access 'load' is never hoisted": 8,
+                "region-final binding: the join resolves the name at the def": 16,
+                "result name re-bound inside the loop body": 8
+              },
+              "rewrites": [
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm realize -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "switched": {
+          "key": "75bf2c9a3da3e498a5b43e65bd2ae4e4082756bb404b687d3c11ee647c54f435",
+          "identity": "a876066ac73abdbd",
+          "sha256": "81f8460eb37e08b06fec41751b24774941e6dacfbea9eacca7ae96de869e6019",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 2465,
+          "emission": {
+            "emitted_lines": 374,
+            "frame_bytes": 512,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 48,
+              "stubs_declined": 31,
+              "stubs_removed": 17
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 19,
+            "vregs_assigned": 22
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 1013,
+            "coalesce_declined_uncolored": 1305,
+            "coalesce_fired": 1517,
+            "frame_bytes": 416,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 19,
+            "spilled_values": 19,
+            "vector_bytes_used": 2816,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 22
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/75bf2c9a3da3e498a5b43e65bd2ae4e4082756bb404b687d3c11ee647c54f435",
+          "header": [
+            "# a100c emitted program: flash_decode_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/flash_decode.py",
+            "# specialization identity: a876066ac73abdbd",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: 1e8f0a6d40cf84b7",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1801,
+          "passes": {
+            "constprop": {
+              "declined": 16,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16
+              },
+              "rewrites": [
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 4
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 11,
+              "reasons": {},
+              "rewrites": [
+                "cse arange: 1 use(s) -> ar",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c350",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse arith.mul: 1 use(s) -> mul"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 3,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce const",
+                "dce broadcast"
+              ]
+            },
+            "licm": {
+              "declined": 48,
+              "enabled": true,
+              "fired": 14,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16,
+                "memory access 'load' is never hoisted": 8,
+                "region-final binding: the join resolves the name at the def": 16,
+                "result name re-bound inside the loop body": 8
+              },
+              "rewrites": [
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm realize -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 957,
+          "added_lines": 1061,
+          "removed_mnemonics": {
+            "li": 207,
+            "add": 118,
+            "vsetvli": 98,
+            "vmv.v.x": 65,
+            "j": 58,
+            "ld": 49,
+            "mv": 44,
+            "(label)": 35,
+            "blt": 26,
+            "vsuxei64.v": 26,
+            "addw": 24,
+            "sd": 21
+          },
+          "added_mnemonics": {
+            "li": 219,
+            "add": 118,
+            "vsetvli": 98,
+            "mv": 88,
+            "j": 66,
+            "vmv.v.x": 65,
+            "ld": 54,
+            "blt": 48,
+            "(label)": 43,
+            "vsuxei64.v": 26,
+            "addw": 24,
+            "sd": 22
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "ld s3, 24(t0)"
+              ],
+              "switched": [
+                "ld a7, 24(t0)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 136(sp)",
+                "ld t1, 136(sp)"
+              ],
+              "switched": [
+                "sd t1, 144(sp)",
+                "ld t1, 144(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 144(sp)"
+              ],
+              "switched": [
+                "sd t1, 152(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "vmv.x.s s4, v1"
+              ],
+              "switched": [
+                "vmv.x.s s2, v1"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 160(sp)"
+              ],
+              "switched": [
+                "sd t1, 168(sp)"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "lindrop": {
+      "id": "suite/dev/linear_dropout_softmax_kernel.py#[16, 128, 128]#float16",
+      "census": {
+        "case": "suite/dev/linear_dropout_softmax_kernel.py#[16, 128, 128]#float16",
+        "default": {
+          "key": "4fd3b7dafb59abb6ecc97eddf119e298300787df9bed704c7537279b3f4c1f82",
+          "identity": "836179f53bd909a0",
+          "sha256": "046ad3f0a39ee8bf2e1b1cb0debb1b7870d365d3eadf2e6240944b9db86f06b5",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 3393,
+          "emission": {
+            "emitted_lines": 403,
+            "frame_bytes": 400,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 29,
+              "stubs_declined": 1,
+              "stubs_removed": 30
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 21,
+            "vregs_assigned": 22
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 232,
+            "coalesce_declined_uncolored": 1455,
+            "coalesce_fired": 566,
+            "frame_bytes": 304,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 21,
+            "spilled_values": 21,
+            "vector_bytes_used": 2816,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 22
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/4fd3b7dafb59abb6ecc97eddf119e298300787df9bed704c7537279b3f4c1f82",
+          "header": [
+            "# a100c emitted program: linear_dropout_softmax_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py",
+            "# specialization identity: 836179f53bd909a0",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: 92c7ed4b2b2e6de6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 2464,
+          "passes": {
+            "constprop": {
+              "declined": 16,
+              "enabled": true,
+              "fired": 11,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16
+              },
+              "rewrites": [
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold convert",
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 4
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 11,
+              "enabled": true,
+              "fired": 19,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 11
+              },
+              "rewrites": [
+                "cse arith.mul: 1 use(s) -> mul.2",
+                "cse const: 1 use(s) -> lit.2",
+                "cse const: 1 use(s) -> c538",
+                "cse zeros: 2 use(s) -> z.2",
+                "cse const: 1 use(s) -> lb.3",
+                "cse const: 1 use(s) -> lit.6",
+                "cse const: 1 use(s) -> lit.12",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse const: 2 use(s) -> c540",
+                "cse arange: 1 use(s) -> ar",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse arange: 1 use(s) -> ar",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse const: 1 use(s) -> c541",
+                "cse broadcast: 1 use(s) -> bc.30",
+                "cse broadcast: 1 use(s) -> bc.29"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 11,
+              "reasons": {},
+              "rewrites": [
+                "dce broadcast",
+                "dce const",
+                "dce const",
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const",
+                "dce broadcast",
+                "dce const",
+                "dce broadcast"
+              ]
+            },
+            "licm": {
+              "declined": 98,
+              "enabled": true,
+              "fired": 50,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16,
+                "memory access 'load' is never hoisted": 20,
+                "operand does not dominate the loop": 10,
+                "region-final binding: the join resolves the name at the def": 28,
+                "result name re-bound inside the loop body": 24
+              },
+              "rewrites": [
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm zeros -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm convert -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "switched": {
+          "key": "957feed7bed4c3dee1c0fdc27deb235cfbff7f57a825c6b95cd0dceb1a5fdc95",
+          "identity": "836179f53bd909a0",
+          "sha256": "695ed6616ba35581fbcc5ed124847c024b3974aede800a8411a932ff4d12b532",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 3342,
+          "emission": {
+            "emitted_lines": 418,
+            "frame_bytes": 384,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 49,
+              "stubs_declined": 27,
+              "stubs_removed": 26
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 19,
+            "vregs_assigned": 22
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 630,
+            "coalesce_declined_uncolored": 1199,
+            "coalesce_fired": 1299,
+            "frame_bytes": 288,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 19,
+            "spilled_values": 19,
+            "vector_bytes_used": 2816,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 22
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/957feed7bed4c3dee1c0fdc27deb235cfbff7f57a825c6b95cd0dceb1a5fdc95",
+          "header": [
+            "# a100c emitted program: linear_dropout_softmax_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/linear_dropout_softmax_kernel.py",
+            "# specialization identity: 836179f53bd909a0",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: 92c7ed4b2b2e6de6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 2539,
+          "passes": {
+            "constprop": {
+              "declined": 16,
+              "enabled": true,
+              "fired": 11,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16
+              },
+              "rewrites": [
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold convert",
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 4
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 11,
+              "enabled": true,
+              "fired": 19,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 11
+              },
+              "rewrites": [
+                "cse arith.mul: 1 use(s) -> mul.2",
+                "cse const: 1 use(s) -> lit.2",
+                "cse const: 1 use(s) -> c729",
+                "cse zeros: 2 use(s) -> z.2",
+                "cse const: 1 use(s) -> lb.3",
+                "cse const: 1 use(s) -> lit.6",
+                "cse const: 1 use(s) -> lit.12",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse const: 2 use(s) -> c731",
+                "cse arange: 1 use(s) -> ar",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse arange: 1 use(s) -> ar",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse const: 1 use(s) -> c732",
+                "cse broadcast: 1 use(s) -> bc.30",
+                "cse broadcast: 1 use(s) -> bc.29"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 11,
+              "reasons": {},
+              "rewrites": [
+                "dce broadcast",
+                "dce const",
+                "dce const",
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const",
+                "dce broadcast",
+                "dce const",
+                "dce broadcast"
+              ]
+            },
+            "licm": {
+              "declined": 98,
+              "enabled": true,
+              "fired": 50,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 16,
+                "memory access 'load' is never hoisted": 20,
+                "operand does not dominate the loop": 10,
+                "region-final binding: the join resolves the name at the def": 28,
+                "result name re-bound inside the loop body": 24
+              },
+              "rewrites": [
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm zeros -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm convert -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 1160,
+          "added_lines": 1235,
+          "removed_mnemonics": {
+            "li": 189,
+            "vsetvli": 131,
+            "add": 124,
+            "ld": 91,
+            "j": 62,
+            "vmv.v.x": 61,
+            "mv": 60,
+            "vsuxei64.v": 45,
+            "(label)": 36,
+            "vmv.x.s": 36,
+            "vxor.vv": 36,
+            "vluxei64.v": 34
+          },
+          "added_mnemonics": {
+            "li": 210,
+            "vsetvli": 131,
+            "add": 124,
+            "ld": 89,
+            "mv": 83,
+            "j": 66,
+            "vmv.v.x": 61,
+            "vsuxei64.v": 45,
+            "blt": 42,
+            "(label)": 40,
+            "vmv.x.s": 36,
+            "vxor.vv": 36
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "addi sp, sp, -400"
+              ],
+              "switched": [
+                "addi sp, sp, -384"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "li t0, 0"
+              ],
+              "switched": [
+                "li a3, 0"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "blt t2, s9, .Lbrc70_true"
+              ],
+              "switched": [
+                "blt t2, s9, .Lprog_body"
+              ]
+            },
+            {
+              "tag": "delete",
+              "default": [
+                ".Lbrc70_true:",
+                "mv a5, t0",
+                "j .Lprog_body"
+              ],
+              "switched": []
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "li a6, 1"
+              ],
+              "switched": [
+                "li a7, 1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "matmul16": {
+      "id": "suite/perf/matmul.py#[16, 16, 16]#float16",
+      "census": {
+        "case": "suite/perf/matmul.py#[16, 16, 16]#float16",
+        "default": {
+          "key": "2d4d53b52be4c99bea2d1a2b514c8cfe510ac72dfc40dbbab9fb96707b0ab434",
+          "identity": "3ab9bd6fdfd1aee1",
+          "sha256": "8e4af6cc8ef14bb9c85bfd10caa005d739246e5b92825246c351fbfa967bea09",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 3115,
+          "emission": {
+            "emitted_lines": 257,
+            "frame_bytes": 384,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 35,
+              "stubs_declined": 2,
+              "stubs_removed": 38
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 18,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 96,
+            "coalesce_declined_uncolored": 1312,
+            "coalesce_fired": 868,
+            "frame_bytes": 288,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 18,
+            "spilled_values": 18,
+            "vector_bytes_used": 1792,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 14
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/2d4d53b52be4c99bea2d1a2b514c8cfe510ac72dfc40dbbab9fb96707b0ab434",
+          "header": [
+            "# a100c emitted program: matmul_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py",
+            "# specialization identity: 3ab9bd6fdfd1aee1",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: d915c0c98980c5e6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 3344,
+          "passes": {
+            "constprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4
+              },
+              "rewrites": [
+                "fold convert",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 15,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> c818",
+                "cse arange: 1 use(s) -> ar",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse reshape: 1 use(s) -> rs.5",
+                "cse reshape: 1 use(s) -> rs.6",
+                "cse const: 1 use(s) -> c816",
+                "cse reshape: 1 use(s) -> rs.9",
+                "cse reshape: 1 use(s) -> rs.10",
+                "cse reshape: 2 use(s) -> rs",
+                "cse reshape: 2 use(s) -> rs.6",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.12",
+                "cse cmp.lt: 1 use(s) -> cmp",
+                "cse cmp.lt: 1 use(s) -> cmp.4"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 20,
+              "enabled": true,
+              "fired": 18,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "memory access 'load' is never hoisted": 8,
+                "region-final binding: the join resolves the name at the def": 8
+              },
+              "rewrites": [
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm cmp.lt -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm cmp.lt -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "mul by 16 -> shl 4",
+                "mul by 16 -> shl 4"
+              ]
+            }
+          }
+        },
+        "switched": {
+          "key": "38519b3d711878ec35441bbfe2178d6234ae696d9d9e17b94e1c556505cea800",
+          "identity": "3ab9bd6fdfd1aee1",
+          "sha256": "9e378de7efb95ebd2dde14ad4f68c118826d98db5eea2e49734d5f0920457861",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 3224,
+          "emission": {
+            "emitted_lines": 285,
+            "frame_bytes": 384,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 63,
+              "stubs_declined": 38,
+              "stubs_removed": 30
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 19,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 672,
+            "coalesce_declined_uncolored": 999,
+            "coalesce_fired": 1488,
+            "frame_bytes": 288,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 19,
+            "spilled_values": 19,
+            "vector_bytes_used": 1792,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 14
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/38519b3d711878ec35441bbfe2178d6234ae696d9d9e17b94e1c556505cea800",
+          "header": [
+            "# a100c emitted program: matmul_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/matmul.py",
+            "# specialization identity: 3ab9bd6fdfd1aee1",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: d915c0c98980c5e6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 3450,
+          "passes": {
+            "constprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4
+              },
+              "rewrites": [
+                "fold convert",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 15,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> c906",
+                "cse arange: 1 use(s) -> ar",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse reshape: 1 use(s) -> rs.5",
+                "cse reshape: 1 use(s) -> rs.6",
+                "cse const: 1 use(s) -> c904",
+                "cse reshape: 1 use(s) -> rs.9",
+                "cse reshape: 1 use(s) -> rs.10",
+                "cse reshape: 2 use(s) -> rs",
+                "cse reshape: 2 use(s) -> rs.6",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.12",
+                "cse cmp.lt: 1 use(s) -> cmp",
+                "cse cmp.lt: 1 use(s) -> cmp.4"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 20,
+              "enabled": true,
+              "fired": 18,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "memory access 'load' is never hoisted": 8,
+                "region-final binding: the join resolves the name at the def": 8
+              },
+              "rewrites": [
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm cmp.lt -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm cmp.lt -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "mul by 16 -> shl 4",
+                "mul by 16 -> shl 4"
+              ]
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 1326,
+          "added_lines": 1432,
+          "removed_mnemonics": {
+            "add": 289,
+            "li": 189,
+            "sh": 98,
+            "ld": 97,
+            "j": 79,
+            "vsetvli": 58,
+            "mv": 52,
+            "mul": 51,
+            "sub": 41,
+            "(label)": 37,
+            "vadd.vx": 36,
+            "vmv.x.s": 36
+          },
+          "added_mnemonics": {
+            "add": 289,
+            "li": 199,
+            "mv": 102,
+            "ld": 98,
+            "sh": 98,
+            "j": 87,
+            "blt": 59,
+            "vsetvli": 58,
+            "mul": 51,
+            "(label)": 45,
+            "sub": 41,
+            "vadd.vx": 36
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "sd t0, 184(sp)"
+              ],
+              "switched": [
+                "sd t0, 120(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "addiw s8, t0, 0",
+                "ld t1, 168(sp)",
+                "ld t1, 40(t1)",
+                "addiw t2, t1, 0",
+                "sd t2, 200(sp)"
+              ],
+              "switched": [
+                "sd t0, 184(sp)",
+                "ld t0, 184(sp)",
+                "addiw t0, t0, 0"
+              ]
+            },
+            {
+              "tag": "insert",
+              "default": [],
+              "switched": [
+                "ld t0, 168(sp)",
+                "ld t0, 40(t0)",
+                "addiw t1, t0, 0",
+                "sd t1, 216(sp)",
+                "ld t1, 160(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "ld t1, 128(sp)"
+              ],
+              "switched": [
+                "ld t1, 200(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "ld t1, 192(sp)"
+              ],
+              "switched": [
+                "ld t1, 208(sp)"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sm17": {
+      "id": "suite/dev/softmax_single_block_forward_kernel.py#[20, 17]#float16",
+      "census": {
+        "case": "suite/dev/softmax_single_block_forward_kernel.py#[20, 17]#float16",
+        "default": {
+          "key": "750e5a66439421d14b429946d95e876ee6c12cfe0dd458b3a16a1006b748776e",
+          "identity": "204b7e0bce1c5376",
+          "sha256": "b89b8a18653599deb5e0592318ac95ac6bf81fce610c95f3fef543c69b20ed28",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 470,
+          "emission": {
+            "emitted_lines": 214,
+            "frame_bytes": 112,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 31,
+              "stubs_declined": 1,
+              "stubs_removed": 32
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 0,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 36,
+            "coalesce_declined_uncolored": 106,
+            "coalesce_fired": 167,
+            "frame_bytes": 16,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 0,
+            "spilled_values": 0,
+            "vector_bytes_used": 1792,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 14
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/750e5a66439421d14b429946d95e876ee6c12cfe0dd458b3a16a1006b748776e",
+          "header": [
+            "# a100c emitted program: _softmax_single_block_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_single_block_forward_kernel.py",
+            "# specialization identity: 204b7e0bce1c5376",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: 78cd558ddc4b77b8",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1932,
+          "passes": {
+            "constprop": {
+              "declined": 8,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "region-final binding kept: the join resolves the name at the def": 1,
+                "uses remain at loop-carried sites: the fold changes nothing": 3
+              },
+              "rewrites": [
+                "path-condition where -> then",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> c973",
+                "cse const: 1 use(s) -> lb",
+                "cse convert: 1 use(s) -> cvt.2",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse reshape: 1 use(s) -> rs.4",
+                "cse broadcast: 1 use(s) -> bc.8"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 24,
+              "enabled": true,
+              "fired": 12,
+              "reasons": {
+                "'arith.fdiv' is the trapping class": 4,
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "memory access 'load' is never hoisted": 4,
+                "region-final binding: the join resolves the name at the def": 4,
+                "result name re-bound inside the loop body": 8
+              },
+              "rewrites": [
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm cmp.lt -> loop preheader",
+                "licm reshape -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "mul by 4 -> shl 2",
+                "mul by 4 -> shl 2"
+              ]
+            }
+          }
+        },
+        "switched": {
+          "key": "9a4984dfefb06f75b2502106541e4f938d51aa1d5c0adb06926d274c2f5bc9de",
+          "identity": "204b7e0bce1c5376",
+          "sha256": "fe84f9a48b6197d4e5d7f2c33a3e34b5bc6773e5522a08724749a78ccbd9cd22",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 514,
+          "emission": {
+            "emitted_lines": 242,
+            "frame_bytes": 112,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 56,
+              "stubs_declined": 30,
+              "stubs_removed": 28
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 0,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 76,
+            "coalesce_declined_uncolored": 88,
+            "coalesce_fired": 168,
+            "frame_bytes": 16,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 0,
+            "spilled_values": 0,
+            "vector_bytes_used": 1792,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 14
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/9a4984dfefb06f75b2502106541e4f938d51aa1d5c0adb06926d274c2f5bc9de",
+          "header": [
+            "# a100c emitted program: _softmax_single_block_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_single_block_forward_kernel.py",
+            "# specialization identity: 204b7e0bce1c5376",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: 78cd558ddc4b77b8",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 2013,
+          "passes": {
+            "constprop": {
+              "declined": 8,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "region-final binding kept: the join resolves the name at the def": 1,
+                "uses remain at loop-carried sites: the fold changes nothing": 3
+              },
+              "rewrites": [
+                "path-condition where -> then",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> c1040",
+                "cse const: 1 use(s) -> lb",
+                "cse convert: 1 use(s) -> cvt.2",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse reshape: 1 use(s) -> rs.4",
+                "cse broadcast: 1 use(s) -> bc.8"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 24,
+              "enabled": true,
+              "fired": 12,
+              "reasons": {
+                "'arith.fdiv' is the trapping class": 4,
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "memory access 'load' is never hoisted": 4,
+                "region-final binding: the join resolves the name at the def": 4,
+                "result name re-bound inside the loop body": 8
+              },
+              "rewrites": [
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm cmp.lt -> loop preheader",
+                "licm reshape -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 2,
+              "reasons": {},
+              "rewrites": [
+                "mul by 4 -> shl 2",
+                "mul by 4 -> shl 2"
+              ]
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 1152,
+          "added_lines": 1233,
+          "removed_mnemonics": {
+            "li": 231,
+            "add": 167,
+            "vsetvli": 115,
+            "sh": 96,
+            "vmv.x.s": 69,
+            "j": 67,
+            "ld": 61,
+            "lhu": 61,
+            "mv": 41,
+            "(label)": 35,
+            "vmv.v.x": 32,
+            "vadd.vx": 30
+          },
+          "added_mnemonics": {
+            "li": 243,
+            "add": 167,
+            "vsetvli": 115,
+            "sh": 96,
+            "mv": 77,
+            "j": 71,
+            "vmv.x.s": 69,
+            "ld": 61,
+            "lhu": 61,
+            "blt": 54,
+            "(label)": 39,
+            "vmv.v.x": 32
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "ld s5, 24(t1)"
+              ],
+              "switched": [
+                "ld s6, 24(t1)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "addiw s6, a2, 0"
+              ],
+              "switched": [
+                "addiw s7, a2, 0"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "addiw s7, t2, 0"
+              ],
+              "switched": [
+                "addiw s8, t2, 0"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "divu a7, a2, t0",
+                "mul s8, t2, a7",
+                "mv t0, s1",
+                "mv s9, a1",
+                "li t2, 0"
+              ],
+              "switched": [
+                "divu s2, a2, t0",
+                "mul s9, t2, s2",
+                "mv t2, s1",
+                "mv s10, a1",
+                "li a6, 0"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "blt a1, s8, .Lbrc25_true"
+              ],
+              "switched": [
+                "blt t2, s9, .Lprog_body"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sm97": {
+      "id": "suite/dev/softmax_kernel_inner.py#[97]#float16",
+      "census": {
+        "case": "suite/dev/softmax_kernel_inner.py#[97]#float16",
+        "default": {
+          "key": "f9d08226dc9fc71062b2e02d7fe71933faadebadfef52a70d2753d5881d1fa1f",
+          "identity": "0f95f3dbfca27263",
+          "sha256": "b4948c11c958d85dad27e38cbc6706074bde8691a3160ca0c2445e89a0538e4d",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 279,
+          "emission": {
+            "emitted_lines": 151,
+            "frame_bytes": 112,
+            "gprs_assigned": 22,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 8,
+              "stubs_declined": 0,
+              "stubs_removed": 8
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 0,
+            "vregs_assigned": 28
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 10,
+            "coalesce_declined_uncolored": 18,
+            "coalesce_fired": 42,
+            "frame_bytes": 16,
+            "gprs_used": 22,
+            "spill_rounds_bound": 64,
+            "spill_slots": 0,
+            "spilled_values": 0,
+            "vector_bytes_used": 3584,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 28
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/f9d08226dc9fc71062b2e02d7fe71933faadebadfef52a70d2753d5881d1fa1f",
+          "header": [
+            "# a100c emitted program: softmax_kernel_inner",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_kernel_inner.py",
+            "# specialization identity: 0f95f3dbfca27263",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: a8d630f587888032",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 893,
+          "passes": {
+            "constprop": {
+              "declined": 36,
+              "enabled": true,
+              "fired": 3,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 32,
+                "region-final binding kept: the join resolves the name at the def": 1,
+                "uses remain at loop-carried sites: the fold changes nothing": 3
+              },
+              "rewrites": [
+                "path-condition where -> then",
+                "fold convert",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 8,
+              "enabled": true,
+              "fired": 39,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 8
+              },
+              "rewrites": [
+                "cse convert: 1 use(s) -> cvt.2",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse const: 1 use(s) -> lit",
+                "cse const: 1 use(s) -> c1183",
+                "cse const: 1 use(s) -> lit.2",
+                "cse const: 2 use(s) -> lit.2",
+                "cse convert: 1 use(s) -> cvt.4",
+                "cse const: 2 use(s) -> lit.2",
+                "cse const: 1 use(s) -> lit.6",
+                "cse convert: 1 use(s) -> cvt.7",
+                "cse const: 1 use(s) -> lit",
+                "cse arith.add: 2 use(s) -> add",
+                "cse const: 1 use(s) -> c1178",
+                "cse const: 1 use(s) -> lit",
+                "cse bit.ashr: 1 use(s) -> v1180",
+                "cse bit.and: 1 use(s) -> v1181",
+                "cse arith.add: 1 use(s) -> v1182",
+                "cse const: 1 use(s) -> c1183",
+                "cse bit.ashr: 1 use(s) -> v1184",
+                "cse const: 1 use(s) -> c1183",
+                "cse bit.shl: 1 use(s) -> v1186",
+                "cse const: 1 use(s) -> lit.2",
+                "cse arith.sub: 2 use(s) -> sub",
+                "cse const: 1 use(s) -> lb"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 1,
+              "reasons": {},
+              "rewrites": [
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 88,
+              "enabled": true,
+              "fired": 17,
+              "reasons": {
+                "'arith.fdiv' is the trapping class": 8,
+                "loop-carried operand: the operation is per-iteration inside the body": 32,
+                "memory access 'load' is never hoisted": 16,
+                "region-final binding: the join resolves the name at the def": 32
+              },
+              "rewrites": [
+                "licm arange -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "sdiv by 128 -> corrected shift",
+                "mul by 128 -> shl 7",
+                "sdiv by 128 -> corrected shift",
+                "mul by 128 -> shl 7"
+              ]
+            }
+          }
+        },
+        "switched": {
+          "key": "fdeda1c4d4bc9fb510486ba07152c77d7fe0caf7c9833642dc69b20005cf7c1d",
+          "identity": "0f95f3dbfca27263",
+          "sha256": "3c54ea4cdbea9c98bb5ff8e73f56b06f988444d36ea7afc9f395db00cd75e1d3",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 292,
+          "emission": {
+            "emitted_lines": 147,
+            "frame_bytes": 112,
+            "gprs_assigned": 22,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 13,
+              "stubs_declined": 10,
+              "stubs_removed": 3
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 0,
+            "vregs_assigned": 28
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 12,
+            "coalesce_declined_uncolored": 20,
+            "coalesce_fired": 38,
+            "frame_bytes": 16,
+            "gprs_used": 22,
+            "spill_rounds_bound": 64,
+            "spill_slots": 0,
+            "spilled_values": 0,
+            "vector_bytes_used": 3584,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 28
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/fdeda1c4d4bc9fb510486ba07152c77d7fe0caf7c9833642dc69b20005cf7c1d",
+          "header": [
+            "# a100c emitted program: softmax_kernel_inner",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/softmax_kernel_inner.py",
+            "# specialization identity: 0f95f3dbfca27263",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: a8d630f587888032",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 920,
+          "passes": {
+            "constprop": {
+              "declined": 36,
+              "enabled": true,
+              "fired": 3,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 32,
+                "region-final binding kept: the join resolves the name at the def": 1,
+                "uses remain at loop-carried sites: the fold changes nothing": 3
+              },
+              "rewrites": [
+                "path-condition where -> then",
+                "fold convert",
+                "fold convert"
+              ]
+            },
+            "copyprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 8,
+              "enabled": true,
+              "fired": 39,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 8
+              },
+              "rewrites": [
+                "cse convert: 1 use(s) -> cvt.2",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse const: 1 use(s) -> lit",
+                "cse const: 1 use(s) -> c1335",
+                "cse const: 1 use(s) -> lit.2",
+                "cse const: 2 use(s) -> lit.2",
+                "cse convert: 1 use(s) -> cvt.4",
+                "cse const: 2 use(s) -> lit.2",
+                "cse const: 1 use(s) -> lit.6",
+                "cse convert: 1 use(s) -> cvt.7",
+                "cse const: 1 use(s) -> lit",
+                "cse arith.add: 2 use(s) -> add",
+                "cse const: 1 use(s) -> c1330",
+                "cse const: 1 use(s) -> lit",
+                "cse bit.ashr: 1 use(s) -> v1332",
+                "cse bit.and: 1 use(s) -> v1333",
+                "cse arith.add: 1 use(s) -> v1334",
+                "cse const: 1 use(s) -> c1335",
+                "cse bit.ashr: 1 use(s) -> v1336",
+                "cse const: 1 use(s) -> c1335",
+                "cse bit.shl: 1 use(s) -> v1338",
+                "cse const: 1 use(s) -> lit.2",
+                "cse arith.sub: 2 use(s) -> sub",
+                "cse const: 1 use(s) -> lb"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 1,
+              "reasons": {},
+              "rewrites": [
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 88,
+              "enabled": true,
+              "fired": 17,
+              "reasons": {
+                "'arith.fdiv' is the trapping class": 8,
+                "loop-carried operand: the operation is per-iteration inside the body": 32,
+                "memory access 'load' is never hoisted": 16,
+                "region-final binding: the join resolves the name at the def": 32
+              },
+              "rewrites": [
+                "licm arange -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "sdiv by 128 -> corrected shift",
+                "mul by 128 -> shl 7",
+                "sdiv by 128 -> corrected shift",
+                "mul by 128 -> shl 7"
+              ]
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 345,
+          "added_lines": 372,
+          "removed_mnemonics": {
+            "li": 40,
+            "vmv.v.x": 36,
+            "add": 20,
+            "vfmacc.vv": 17,
+            "mv": 16,
+            "vmv1r.v": 15,
+            "vfsub.vv": 15,
+            "vmv.v.v": 14,
+            "vfmul.vv": 12,
+            "j": 11,
+            "vsetvli": 11,
+            "vadd.vv": 11
+          },
+          "added_mnemonics": {
+            "li": 40,
+            "vmv.v.x": 36,
+            "mv": 23,
+            "vmv1r.v": 20,
+            "add": 20,
+            "vfmacc.vv": 17,
+            "j": 16,
+            "vfsub.vv": 15,
+            "vmv.v.v": 14,
+            "vfmul.vv": 12,
+            "vsetvli": 11,
+            "vadd.vv": 11
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "mv a1, a0"
+              ],
+              "switched": [
+                "mv a3, a0"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "ld t0, 0(a1)"
+              ],
+              "switched": [
+                "ld t0, 0(a3)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "ld s7, 24(a1)",
+                "lwu t2, 40(a1)",
+                "lwu s1, 44(a1)",
+                "ld a2, 8(t0)",
+                "addiw a2, a2, 0"
+              ],
+              "switched": [
+                "ld s7, 24(a3)",
+                "lwu t2, 40(a3)",
+                "lwu s1, 44(a3)",
+                "ld a1, 8(t0)",
+                "addiw a1, a1, 0"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "addiw a2, t0, 0",
+                "ld a3, 0(t1)",
+                "ld a7, 56(t1)"
+              ],
+              "switched": [
+                "addiw a1, t0, 0",
+                "ld a5, 0(t1)",
+                "ld a6, 56(t1)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "ld t1, 16(a1)",
+                "ld s1, 8(a1)"
+              ],
+              "switched": [
+                "ld t1, 16(a3)",
+                "ld s1, 8(a3)"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "softmax": {
+      "id": "suite/perf/softmax_log.py#[4, 97]#float32",
+      "census": {
+        "case": "suite/perf/softmax_log.py#[4, 97]#float32",
+        "default": {
+          "key": "82c3734ef0997b9d049705f7bb3cc67a89a08ee7d3a1981a2887577dcb27cba3",
+          "identity": "bd86701586144f8a",
+          "sha256": "0a2c9d5432762f6574c3fba21e55cac643069965564ca598b94c19e8b8532287",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 263,
+          "emission": {
+            "emitted_lines": 136,
+            "frame_bytes": 112,
+            "gprs_assigned": 23,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 10,
+              "stubs_declined": 1,
+              "stubs_removed": 9
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 0,
+            "vregs_assigned": 19
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 12,
+            "coalesce_declined_uncolored": 22,
+            "coalesce_fired": 52,
+            "frame_bytes": 16,
+            "gprs_used": 23,
+            "spill_rounds_bound": 64,
+            "spill_slots": 0,
+            "spilled_values": 0,
+            "vector_bytes_used": 2432,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 19
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/82c3734ef0997b9d049705f7bb3cc67a89a08ee7d3a1981a2887577dcb27cba3",
+          "header": [
+            "# a100c emitted program: softmax_log_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/softmax_log.py",
+            "# specialization identity: bd86701586144f8a",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: a01134d1601afbe4",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 918,
+          "passes": {
+            "constprop": {
+              "declined": 12,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 12
+              },
+              "rewrites": []
+            },
+            "copyprop": {
+              "declined": 8,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 8
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 17,
+              "enabled": true,
+              "fired": 27,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 17
+              },
+              "rewrites": [
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse cmp.lt: 1 use(s) -> cmp",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse cmp.lt: 1 use(s) -> cmp",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse broadcast: 1 use(s) -> bc.8",
+                "cse cmp.lt: 1 use(s) -> cmp.8",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse arith.mul: 1 use(s) -> mul.3",
+                "cse broadcast: 1 use(s) -> bc.14",
+                "cse cmp.lt: 1 use(s) -> cmp.10",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse const: 1 use(s) -> lit.3",
+                "cse arith.mul: 2 use(s) -> mul",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse const: 1 use(s) -> lit.3",
+                "cse broadcast: 1 use(s) -> bc.11",
+                "cse const: 1 use(s) -> lit.2",
+                "cse const: 1 use(s) -> lit.8",
+                "cse ptradd: 1 use(s) -> padd"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "licm": {
+              "declined": 52,
+              "enabled": true,
+              "fired": 26,
+              "reasons": {
+                "'arith.fdiv' is the trapping class": 4,
+                "loop-carried operand: the operation is per-iteration inside the body": 12,
+                "memory access 'load' is never hoisted": 12,
+                "region-final binding: the join resolves the name at the def": 24
+              },
+              "rewrites": [
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "switched": {
+          "key": "98820ff5909b35315c1b0f3535822100f00eba6e77a3e47fe208874c08df6e6b",
+          "identity": "bd86701586144f8a",
+          "sha256": "3c468134f624233a7b9c93da56e69d6321002ac51c0f4fd5bda570ad8d12a425",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 253,
+          "emission": {
+            "emitted_lines": 139,
+            "frame_bytes": 112,
+            "gprs_assigned": 23,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 16,
+              "stubs_declined": 9,
+              "stubs_removed": 7
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 0,
+            "vregs_assigned": 19
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 22,
+            "coalesce_declined_uncolored": 19,
+            "coalesce_fired": 45,
+            "frame_bytes": 16,
+            "gprs_used": 23,
+            "spill_rounds_bound": 64,
+            "spill_slots": 0,
+            "spilled_values": 0,
+            "vector_bytes_used": 2432,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 19
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/98820ff5909b35315c1b0f3535822100f00eba6e77a3e47fe208874c08df6e6b",
+          "header": [
+            "# a100c emitted program: softmax_log_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/softmax_log.py",
+            "# specialization identity: bd86701586144f8a",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: a01134d1601afbe4",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 949,
+          "passes": {
+            "constprop": {
+              "declined": 12,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 12
+              },
+              "rewrites": []
+            },
+            "copyprop": {
+              "declined": 8,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 8
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 17,
+              "enabled": true,
+              "fired": 27,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 17
+              },
+              "rewrites": [
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse cmp.lt: 1 use(s) -> cmp",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse cmp.lt: 1 use(s) -> cmp",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse broadcast: 1 use(s) -> bc.8",
+                "cse cmp.lt: 1 use(s) -> cmp.8",
+                "cse const: 1 use(s) -> lb",
+                "cse const: 2 use(s) -> lb.2",
+                "cse arith.mul: 1 use(s) -> mul.3",
+                "cse broadcast: 1 use(s) -> bc.14",
+                "cse cmp.lt: 1 use(s) -> cmp.10",
+                "cse arith.mul: 1 use(s) -> mul",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse const: 1 use(s) -> lit.3",
+                "cse arith.mul: 2 use(s) -> mul",
+                "cse broadcast: 1 use(s) -> bc.2",
+                "cse const: 1 use(s) -> lit.3",
+                "cse broadcast: 1 use(s) -> bc.11",
+                "cse const: 1 use(s) -> lit.2",
+                "cse const: 1 use(s) -> lit.8",
+                "cse ptradd: 1 use(s) -> padd"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "licm": {
+              "declined": 52,
+              "enabled": true,
+              "fired": 26,
+              "reasons": {
+                "'arith.fdiv' is the trapping class": 4,
+                "loop-carried operand: the operation is per-iteration inside the body": 12,
+                "memory access 'load' is never hoisted": 12,
+                "region-final binding: the join resolves the name at the def": 24
+              },
+              "rewrites": [
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm const -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm ptradd -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 441,
+          "added_lines": 472,
+          "removed_mnemonics": {
+            "li": 108,
+            "vmv.v.x": 82,
+            "add": 41,
+            "mv": 26,
+            "vsuxei64.v": 18,
+            "j": 16,
+            "vmv1r.v": 14,
+            "vmerge.vvm": 14,
+            "vluxei64.v": 12,
+            "vsetvli": 10,
+            "blt": 9,
+            "addw": 8
+          },
+          "added_mnemonics": {
+            "li": 112,
+            "vmv.v.x": 82,
+            "add": 41,
+            "mv": 37,
+            "vmv1r.v": 20,
+            "vsuxei64.v": 18,
+            "j": 18,
+            "blt": 15,
+            "vmerge.vvm": 14,
+            "vluxei64.v": 12,
+            "vsetvli": 10,
+            "(label)": 8
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "ld s8, 24(a2)"
+              ],
+              "switched": [
+                "ld s7, 24(a2)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "addiw a4, t1, 0",
+                "ld a6, 0(t0)",
+                "ld s9, 56(t0)"
+              ],
+              "switched": [
+                "addiw a3, t1, 0",
+                "ld a5, 0(t0)",
+                "ld s8, 56(t0)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "mul s10, t0, s5"
+              ],
+              "switched": [
+                "mul s9, t0, s5"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "mv s11, s1"
+              ],
+              "switched": [
+                "mv s10, s1"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "blt t2, s10, .Lbrc19_true"
+              ],
+              "switched": [
+                "blt t2, s9, .Lbrc19_true"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "synth": {
+      "id": "suite/dev/synthesis_kernel.py#[1, 4, 16, 64]#float32",
+      "census": {
+        "case": "suite/dev/synthesis_kernel.py#[1, 4, 16, 64]#float32",
+        "default": {
+          "key": "b6ade602a561b5a79e5da5a61b9b7831f01a225494fbfa911486411446f7c7c9",
+          "identity": "98c5d74de997231c",
+          "sha256": "047ca7e364df8c0c4711a502389f4835edbb982e621f8c051818479ce7fe15e8",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 1379,
+          "emission": {
+            "emitted_lines": 222,
+            "frame_bytes": 400,
+            "gprs_assigned": 21,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 30,
+              "stubs_declined": 1,
+              "stubs_removed": 29
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 18,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 46,
+            "coalesce_declined_uncolored": 902,
+            "coalesce_fired": 132,
+            "frame_bytes": 160,
+            "gprs_used": 21,
+            "spill_rounds_bound": 64,
+            "spill_slots": 18,
+            "spilled_values": 18,
+            "vector_bytes_used": 1408,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 11
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/b6ade602a561b5a79e5da5a61b9b7831f01a225494fbfa911486411446f7c7c9",
+          "header": [
+            "# a100c emitted program: synthesis_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py",
+            "# specialization identity: 98c5d74de997231c",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-mir-loop-predicate",
+            "# argument layout: 040619436cf090bc",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1529,
+          "passes": {
+            "constprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4
+              },
+              "rewrites": []
+            },
+            "copyprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 4
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 4
+              },
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse const: 1 use(s) -> lit.4",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit.4",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit.4",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse broadcast: 1 use(s) -> bc.11",
+                "cse const: 1 use(s) -> lit.4"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 1,
+              "reasons": {},
+              "rewrites": [
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 32,
+              "enabled": true,
+              "fired": 20,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "memory access 'load' is never hoisted": 16,
+                "region-final binding: the join resolves the name at the def": 12
+              },
+              "rewrites": [
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm const -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arith.add -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm realize -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm ptradd -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 1,
+              "reasons": {},
+              "rewrites": [
+                "mul by 64 -> shl 6"
+              ]
+            }
+          }
+        },
+        "switched": {
+          "key": "efcc0165f64ed5203f01b3fc39a9c90c01befabd6a04fb2293bda61b1c2cd508",
+          "identity": "98c5d74de997231c",
+          "sha256": "db4b903976bfe2339f750edf3e97bb53d74c2a14ea9b527885c07dc8e13302dc",
+          "provenance": "a100c/cabd42715796c1af",
+          "compile_ms": 1447,
+          "emission": {
+            "emitted_lines": 239,
+            "frame_bytes": 400,
+            "gprs_assigned": 21,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 54,
+              "stubs_declined": 31,
+              "stubs_removed": 23
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 18,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 258,
+            "coalesce_declined_uncolored": 602,
+            "coalesce_fired": 563,
+            "frame_bytes": 160,
+            "gprs_used": 21,
+            "spill_rounds_bound": 64,
+            "spill_slots": 18,
+            "spilled_values": 18,
+            "vector_bytes_used": 1408,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 11
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/efcc0165f64ed5203f01b3fc39a9c90c01befabd6a04fb2293bda61b1c2cd508",
+          "header": [
+            "# a100c emitted program: synthesis_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py",
+            "# specialization identity: 98c5d74de997231c",
+            "# compiler revision: cabd42715796c1af",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: 040619436cf090bc",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1610,
+          "passes": {
+            "constprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4
+              },
+              "rewrites": []
+            },
+            "copyprop": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 4
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 4,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {
+                "uses remain at loop-carried sites: the candidate's def stays": 4
+              },
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse const: 1 use(s) -> lit.4",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit.4",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit.4",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse broadcast: 1 use(s) -> bc.11",
+                "cse const: 1 use(s) -> lit.4"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 1,
+              "reasons": {},
+              "rewrites": [
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 32,
+              "enabled": true,
+              "fired": 20,
+              "reasons": {
+                "loop-carried operand: the operation is per-iteration inside the body": 4,
+                "memory access 'load' is never hoisted": 16,
+                "region-final binding: the join resolves the name at the def": 12
+              },
+              "rewrites": [
+                "licm arange -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm const -> loop preheader",
+                "licm reshape -> loop preheader",
+                "licm const -> loop preheader",
+                "licm const -> loop preheader",
+                "licm arith.add -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm arith.mul -> loop preheader",
+                "licm broadcast -> loop preheader",
+                "licm realize -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm ptradd -> loop preheader",
+                "licm ptradd -> loop preheader"
+              ]
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 1,
+              "reasons": {},
+              "rewrites": [
+                "mul by 64 -> shl 6"
+              ]
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 748,
+          "added_lines": 829,
+          "removed_mnemonics": {
+            "li": 164,
+            "add": 102,
+            "j": 61,
+            "vsetvli": 55,
+            "mv": 46,
+            "ld": 41,
+            "(label)": 39,
+            "vmv.v.x": 36,
+            "blt": 25,
+            "vsuxei64.v": 25,
+            "vluxei64.v": 24,
+            "vadd.vx": 20
+          },
+          "added_mnemonics": {
+            "li": 179,
+            "add": 102,
+            "mv": 76,
+            "j": 67,
+            "vsetvli": 55,
+            "blt": 49,
+            "(label)": 45,
+            "ld": 41,
+            "vmv.v.x": 36,
+            "vsuxei64.v": 25,
+            "vluxei64.v": 24,
+            "vadd.vx": 20
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 280(sp)"
+              ],
+              "switched": [
+                "sd t1, 264(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 384(sp)"
+              ],
+              "switched": [
+                "sd t1, 304(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 304(sp)"
+              ],
+              "switched": [
+                "sd t1, 312(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t0, 312(sp)"
+              ],
+              "switched": [
+                "sd t0, 376(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t0, 376(sp)",
+                "ld t0, 312(sp)"
+              ],
+              "switched": [
+                "sd t0, 384(sp)",
+                "ld t0, 376(sp)"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "problems": [],
+  "seconds": 31.5,
+  "ok": true
+}
