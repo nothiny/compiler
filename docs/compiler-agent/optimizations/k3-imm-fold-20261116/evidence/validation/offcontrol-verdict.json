@@ -1,0 +1,371 @@
+{
+  "schema": "a100c-candidate-evaluation/v1",
+  "switch": "A100C_IMM_FOLD",
+  "switch_value": "off",
+  "steps": [
+    "census",
+    "offcontrol"
+  ],
+  "git": {
+    "head": "29516b2f3c4c79450457afea80e447dcb5f66080",
+    "dirty_files": 3,
+    "dirty": true
+  },
+  "cases": {
+    "attn": {
+      "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+      "census": {
+        "case": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+        "default": {
+          "key": "ce5b3a8a8a482d32931b2777f7407680e11cde8f2132ae0a4985dddcacd18335",
+          "identity": "f0cf25b0701c3d2b",
+          "sha256": "db87fca5bcf22347d56d22e092014985a094bfd6b84f24f0e1f2b8dbac10b0c5",
+          "provenance": "a100c/86bc0a1c77dba920",
+          "compile_ms": 1961,
+          "emission": {
+            "emitted_lines": 260,
+            "frame_bytes": 576,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 49,
+              "stubs_declined": 26,
+              "stubs_removed": 23
+            },
+            "peephole_immfold": {
+              "declined_consumer": 44,
+              "declined_multi_use": 4,
+              "declined_range": 47,
+              "fired": 34
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 27,
+            "vregs_assigned": 10
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 682,
+            "coalesce_declined_uncolored": 1589,
+            "coalesce_fired": 2078,
+            "frame_bytes": 480,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 27,
+            "spilled_values": 27,
+            "vector_bytes_used": 1280,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 10
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/ce5b3a8a8a482d32931b2777f7407680e11cde8f2132ae0a4985dddcacd18335",
+          "header": [
+            "# a100c emitted program: attention_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py",
+            "# specialization identity: f0cf25b0701c3d2b",
+            "# compiler revision: 86bc0a1c77dba920",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: 3aca8bee6fffa2c6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1397,
+          "passes": {
+            "constprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul"
+              ]
+            },
+            "copyprop": {
+              "declined": 2,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 2
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c112",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "switched": {
+          "key": "f6e758f231badff735f8705b9200c150d6716c10ac68ad65d2faef76c782c665",
+          "identity": "f0cf25b0701c3d2b",
+          "sha256": "45553267828bc754c65fb1b4aec1fcf97d384727d872a820881ab08673048dfc",
+          "provenance": "a100c/86bc0a1c77dba920",
+          "compile_ms": 1906,
+          "emission": {
+            "emitted_lines": 245,
+            "frame_bytes": 576,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 49,
+              "stubs_declined": 26,
+              "stubs_removed": 23
+            },
+            "peephole_immfold": {},
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 27,
+            "vregs_assigned": 10
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 682,
+            "coalesce_declined_uncolored": 1589,
+            "coalesce_fired": 2078,
+            "frame_bytes": 480,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 27,
+            "spilled_values": 27,
+            "vector_bytes_used": 1280,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 10
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/f6e758f231badff735f8705b9200c150d6716c10ac68ad65d2faef76c782c665",
+          "header": [
+            "# a100c emitted program: attention_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py",
+            "# specialization identity: f0cf25b0701c3d2b",
+            "# compiler revision: 86bc0a1c77dba920",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-imm-fold",
+            "# argument layout: 3aca8bee6fffa2c6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1412,
+          "passes": {
+            "constprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul"
+              ]
+            },
+            "copyprop": {
+              "declined": 2,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 2
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c225",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          }
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 50,
+          "added_lines": 65,
+          "removed_mnemonics": {
+            "addi": 32,
+            "vsetvli": 11,
+            "li": 5,
+            "addiw": 2
+          },
+          "added_mnemonics": {
+            "add": 32,
+            "li": 27,
+            "vsetvli": 4,
+            "addw": 2
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "addi a1, a1, 32"
+              ],
+              "switched": [
+                "li t2, 32",
+                "add a1, a1, t2"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "addi a1, a1, 32",
+                "addiw t2, s1, 32"
+              ],
+              "switched": [
+                "li t1, 32",
+                "add a1, a1, t1",
+                "addw t2, s1, t1"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "vsetvli t2, x0, e64, m2, ta,ma",
+                "addi t1, t1, 384"
+              ],
+              "switched": [
+                "li t2, 384",
+                "add t1, t1, t2"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "vsetvli t1, t1, e16, m1, ta,ma",
+                "addi a1, t3, 32",
+                "addiw t0, t0, 32"
+              ],
+              "switched": [
+                "vsetvli x0, t1, e16, m1, ta,ma",
+                "add a1, t3, t1",
+                "addw t0, t0, t1"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "vsetvli t3, x0, e64, m2, ta,ma",
+                "addi t3, t1, 640"
+              ],
+              "switched": [
+                "li t3, 640",
+                "add t3, t1, t3"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "problems": [],
+  "offcontrol": {
+    "status": "identical",
+    "case": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+    "baseline_program_s": "a100c/cache/3f4c47bcd72e22598db80b4c3a5ee3a701065c284bfa554a293757f2915bd64e/program.S",
+    "switched_stream_lines": 1412,
+    "baseline_stream_lines": 1412,
+    "first_difference": null
+  },
+  "seconds": 5.0,
+  "ok": true
+}

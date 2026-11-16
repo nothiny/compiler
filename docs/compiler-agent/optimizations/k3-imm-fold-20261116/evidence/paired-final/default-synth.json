@@ -1,0 +1,674 @@
+{
+  "schema": "a100c-matmul-metrics/v1",
+  "case": "suite/dev/synthesis_kernel.py#[1, 4, 16, 64]#float32",
+  "threads": 1,
+  "seed": 30,
+  "steady_repeats": 5,
+  "artifact": {
+    "key": "8cdd0ab2d39ca0d2fabb5172be1346f25b848afd5f82521269e8dba504679f95",
+    "sha256": "41741dd60ffc2637b117dd555cd5a072f2064a3cb1986094bd71817ac0dd3acf",
+    "identity": "98c5d74de997231c",
+    "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/8cdd0ab2d39ca0d2fabb5172be1346f25b848afd5f82521269e8dba504679f95"
+  },
+  "environment": {
+    "qemu": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64",
+    "qemu_version": "qemu-riscv64 version 10.0.2",
+    "cpu": "max,vlen=1024,elen=64,vext_spec=v1.0",
+    "plugin": "/home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so"
+  },
+  "asm_join": {
+    "listing_instruction_rows": 1487,
+    "program_instructions": 1487,
+    "affine_offset": 71110,
+    "region": [
+      71110,
+      76442
+    ],
+    "byte_identity": true
+  },
+  "runs": {
+    "r1": {
+      "repeats": 1,
+      "exit_code": 0,
+      "wall_s": 0.136,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=/tmp/freeround/final-paired/paired/default-synth/counts.r1.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/8cdd0ab2d39ca0d2fabb5172be1346f25b848afd5f82521269e8dba504679f95/operator_exec --bundle /tmp/a100-native-case-ebe2e5t_/bundle.bin --threads 1 --repeats 1",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 1,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 618228,
+            "items": 9216
+          }
+        ],
+        "bundle_bytes": 3648
+      },
+      "total": 384443,
+      "per_vcpu_totals": [
+        214251,
+        170192,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 148975,
+        "scalar-load": 51150,
+        "branch": 45771,
+        "scalar-store": 62798,
+        "vec-config": 13714,
+        "vec-mem": 10185,
+        "vec-arith": 51549,
+        "system": 143,
+        "atomic": 158
+      }
+    },
+    "r2": {
+      "repeats": 6,
+      "exit_code": 0,
+      "wall_s": 0.264,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=/tmp/freeround/final-paired/paired/default-synth/counts.r2.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/8cdd0ab2d39ca0d2fabb5172be1346f25b848afd5f82521269e8dba504679f95/operator_exec --bundle /tmp/a100-native-case-ebe2e5t_/bundle.bin --threads 1 --repeats 6",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 6,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 618357,
+            "items": 9216
+          }
+        ],
+        "bundle_bytes": 3648
+      },
+      "total": 1343048,
+      "per_vcpu_totals": [
+        340197,
+        1002851,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 551825,
+        "scalar-load": 79338,
+        "branch": 96720,
+        "scalar-store": 163142,
+        "vec-config": 82174,
+        "vec-mem": 60165,
+        "vec-arith": 309289,
+        "system": 179,
+        "atomic": 216
+      }
+    }
+  },
+  "steady_state": {
+    "per_call_total": 191721.0,
+    "init_total": 192722.0,
+    "per_call_categories": {
+      "scalar-arith": 94641.199999991,
+      "scalar-load": 14809.199999999984,
+      "branch": 17816.80000000039,
+      "scalar-store": 32218.200000000576,
+      "vec-config": 13692.0,
+      "vec-mem": 9996.0,
+      "vec-arith": 51548.0,
+      "system": 33.79999999999998,
+      "atomic": 43.00000000000006
+    },
+    "indivisible_pc_deltas": 11911,
+    "note": "per-call = (repeats=1+R minus repeats=1)/R; indivisible deltas indicate run-to-run variation (e.g. barrier spin) and are kept as fractions"
+  },
+  "program_region": {
+    "origins_per_call": {
+      "frame": 14.0,
+      "spill": 27.0,
+      "reload": 4769.0,
+      "scalar-mem": 1871.0,
+      "op:swext": 20.0,
+      "op:smul": 1855.0,
+      "const-materialization": 24915.0,
+      "op:sadd": 11189.0,
+      "op:ssub": 525.0,
+      "op:sdivu": 13.0,
+      "op:smove": 98.0,
+      "branch": 5966.0,
+      "op:sdiv": 8.0,
+      "vec-config": 13688.0,
+      "vec-arith": 46144.0,
+      "op:sshl": 4.0,
+      "vec-mem": 9444.0,
+      "op:vunit_load": 528.0,
+      "op:vmand": 4.0,
+      "op:vfmacc": 4880.0,
+      "op:vpopc": 264.0,
+      "op:vunit_store": 16.0,
+      "control": 12.0
+    },
+    "opcodes_per_call": {
+      "frame": 14.0,
+      "sspill": 27.0,
+      "sreload": 4769.0,
+      "sload": 66.0,
+      "swext": 20.0,
+      "smul": 1855.0,
+      "sconst": 24915.0,
+      "sadd": 11189.0,
+      "ssub": 525.0,
+      "sdivu": 13.0,
+      "smove": 98.0,
+      "br": 544.0,
+      "brc": 5422.0,
+      "sdiv": 8.0,
+      "vsetvli": 13688.0,
+      "s2v": 14268.0,
+      "vunary": 788.0,
+      "vextract": 528.0,
+      "vbin": 13692.0,
+      "sshl": 4.0,
+      "vid": 3400.0,
+      "vbinx": 8356.0,
+      "vstoreix": 4480.0,
+      "vcmp": 1336.0,
+      "vmovmask": 1124.0,
+      "vsel": 1092.0,
+      "sstore": 1805.0,
+      "vloadix": 4964.0,
+      "vunit_load": 528.0,
+      "vmand": 4.0,
+      "vmovv": 1032.0,
+      "vfmacc": 4880.0,
+      "vpopc": 264.0,
+      "vred": 512.0,
+      "vwaddx0": 16.0,
+      "vunit_store": 16.0,
+      "ret": 12.0
+    },
+    "spill_traffic": {
+      "spill_instructions": 27.0,
+      "reload_instructions": 4769.0,
+      "spill_bytes_model": 216.0,
+      "reload_bytes_model": 38152.0,
+      "bytes_model_note": "scalar=8B; vector=VLEN/8*lmul at vlmax"
+    },
+    "vsetvli": {
+      "static": {
+        "e32,m1": 75,
+        "e64,m2": 40
+      },
+      "dynamic_call": 13688.0
+    },
+    "static": {
+      "instructions": 1487,
+      "frame_bytes": 400,
+      "saved_regs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "spill_slots": 18,
+      "spilled_values": 18,
+      "gprs_used": 21,
+      "vector_regs_used": 11,
+      "vector_bytes_used": 1408
+    }
+  },
+  "runtime_region_per_call": {
+    "_PROCEDURE_LINKAGE_TABLE_": 21.0,
+    "main": 2398.0,
+    "operator_entry": 40170.0,
+    "a100rt_worker_main": 12.0,
+    "a100rt_pool_call": 25.0
+  },
+  "loader_unknown_per_call": 65918.19999999435,
+  "hot_pcs_per_call": [
+    {
+      "pc": 133806032044228,
+      "per_call": 3194.0,
+      "mnemonic": "bgtu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044224,
+      "per_call": 3194.0,
+      "mnemonic": "addi",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044222,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044220,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044218,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044216,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044214,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044212,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044210,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806032044208,
+      "per_call": 3194.0,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141528,
+      "per_call": 427.8,
+      "mnemonic": "beqz",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141526,
+      "per_call": 427.8,
+      "mnemonic": "mv",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141522,
+      "per_call": 427.8,
+      "mnemonic": "lbu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141520,
+      "per_call": 427.8,
+      "mnemonic": "bnez",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141518,
+      "per_call": 427.8,
+      "mnemonic": "mv",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141514,
+      "per_call": 427.8,
+      "mnemonic": "lbu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141510,
+      "per_call": 427.8,
+      "mnemonic": "beq",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 133806053141506,
+      "per_call": 427.8,
+      "mnemonic": "addi",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70342,
+      "per_call": 393.0,
+      "mnemonic": "bne",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70340,
+      "per_call": 393.0,
+      "mnemonic": "addi",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70336,
+      "per_call": 392.0,
+      "mnemonic": "bne",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70334,
+      "per_call": 392.0,
+      "mnemonic": "addi",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70332,
+      "per_call": 392.0,
+      "mnemonic": "ld",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70328,
+      "per_call": 392.0,
+      "mnemonic": "ld",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75820,
+      "per_call": 260.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1 ; op=1278",
+      "text": "mv t0, s1  # [op1278] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1"
+    },
+    {
+      "pc": 75342,
+      "per_call": 260.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1 ; op=1136",
+      "text": "mv t0, s1  # [op1136] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1"
+    },
+    {
+      "pc": 74108,
+      "per_call": 260.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1 ; op=821",
+      "text": "blt s3, t0, .Lchunk12_body  # [op821] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1"
+    },
+    {
+      "pc": 74104,
+      "per_call": 260.0,
+      "mnemonic": "addiw",
+      "region": "operator_entry",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 74102,
+      "per_call": 260.0,
+      "mnemonic": "lui",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1 ; op=819",
+      "text": "li t0, 2048  # [op819] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:26:1"
+    },
+    {
+      "pc": 75928,
+      "per_call": 256.0,
+      "mnemonic": "j",
+      "region": "operator_entry",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75926,
+      "per_call": 256.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "scalar-mem",
+      "opcode": "sstore",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25 ; op=1312",
+      "text": "sw t2, 0(a4)  # [op1312] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25"
+    },
+    {
+      "pc": 75922,
+      "per_call": 256.0,
+      "mnemonic": "sw",
+      "region": "operator_entry",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75920,
+      "per_call": 256.0,
+      "mnemonic": "add",
+      "region": "program",
+      "origin": "op:smul",
+      "opcode": "smul",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25 ; op=1310",
+      "text": "mul a4, t0, a4  # [op1310] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25"
+    },
+    {
+      "pc": 75916,
+      "per_call": 256.0,
+      "mnemonic": "mul",
+      "region": "operator_entry",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75914,
+      "per_call": 256.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vextract",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25 ; op=1308",
+      "text": "vmv.x.s t2, v1  # [op1308] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25"
+    },
+    {
+      "pc": 75910,
+      "per_call": 256.0,
+      "mnemonic": "vmv.x.s",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25 ; op=1307",
+      "text": "vsetvli t2, x0, e32, m1, ta,ma  # [op1307] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25"
+    },
+    {
+      "pc": 75906,
+      "per_call": 256.0,
+      "mnemonic": "vsetvli",
+      "region": "operator_entry",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75904,
+      "per_call": 256.0,
+      "mnemonic": "j",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25 ; op=1305",
+      "text": "blt t2, t1, .Lprc25.body  # [op1305] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25"
+    },
+    {
+      "pc": 75900,
+      "per_call": 256.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25 ; op=1303",
+      "text": "addi t2, t2, 32  # [op1303] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25"
+    },
+    {
+      "pc": 75896,
+      "per_call": 256.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vred",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25 ; op=1301",
+      "text": "vfredusum.vs v1, v2, v1  # [op1301] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/dev/synthesis_kernel.py:69:25"
+    }
+  ],
+  "problems": [
+    "pc 69280: repeats=1 run executed MORE than repeats=6 (nondeterminism)",
+    "pc 69284: repeats=1 run executed MORE than repeats=6 (nondeterminism)",
+    "pc 69288: repeats=1 run executed MORE than repeats=6 (nondeterminism)",
+    "pc 69292: repeats=1 run executed MORE than repeats=6 (nondeterminism)",
+    "pc 69296: repeats=1 run executed MORE than repeats=6 (nondeterminism)",
+    "pc 69300: repeats=1 run executed MORE than repeats=6 (nondeterminism)",
+    "pc 69304: repeats=1 run executed MORE than repeats=6 (nondeterminism)",
+    "pc 69308: repeats=1 run executed MORE than repeats=6 (nondeterminism)"
+  ]
+}

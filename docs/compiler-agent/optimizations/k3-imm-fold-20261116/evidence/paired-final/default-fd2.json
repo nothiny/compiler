@@ -1,0 +1,669 @@
+{
+  "schema": "a100c-matmul-metrics/v1",
+  "case": "suite/perf/flash_decode.py#[2, 2, 32, 32]#bfloat16",
+  "threads": 1,
+  "seed": 30,
+  "steady_repeats": 5,
+  "artifact": {
+    "key": "e52ec03e6c0766dc00fa2d07bf06a04bd7c17f3f01950f8bd2e11711d051845d",
+    "sha256": "5e15dca4dde28cf6ac6fa8a2f2b547ba3f102de2355648765fc4b3d7271d1208",
+    "identity": "a876066ac73abdbd",
+    "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/e52ec03e6c0766dc00fa2d07bf06a04bd7c17f3f01950f8bd2e11711d051845d"
+  },
+  "environment": {
+    "qemu": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64",
+    "qemu_version": "qemu-riscv64 version 10.0.2",
+    "cpu": "max,vlen=1024,elen=64,vext_spec=v1.0",
+    "plugin": "/home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so"
+  },
+  "asm_join": {
+    "listing_instruction_rows": 1702,
+    "program_instructions": 1702,
+    "affine_offset": 70918,
+    "region": [
+      70918,
+      76916
+    ],
+    "byte_identity": true
+  },
+  "runs": {
+    "r1": {
+      "repeats": 1,
+      "exit_code": 0,
+      "wall_s": 0.116,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=/tmp/freeround/final-paired/paired/default-fd2/counts.r1.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/e52ec03e6c0766dc00fa2d07bf06a04bd7c17f3f01950f8bd2e11711d051845d/operator_exec --bundle /tmp/a100-native-case-1mwjuxfk/bundle.bin --threads 1 --repeats 1",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 1,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 559961,
+            "items": 4480
+          }
+        ],
+        "bundle_bytes": 17536
+      },
+      "total": 271623,
+      "per_vcpu_totals": [
+        185739,
+        85884,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 96189,
+        "scalar-load": 48344,
+        "branch": 38383,
+        "scalar-store": 39806,
+        "vec-config": 10617,
+        "vec-mem": 5119,
+        "vec-arith": 32877,
+        "system": 135,
+        "atomic": 153
+      }
+    },
+    "r2": {
+      "repeats": 6,
+      "exit_code": 0,
+      "wall_s": 0.141,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=/tmp/freeround/final-paired/paired/default-fd2/counts.r2.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/e52ec03e6c0766dc00fa2d07bf06a04bd7c17f3f01950f8bd2e11711d051845d/operator_exec --bundle /tmp/a100-native-case-1mwjuxfk/bundle.bin --threads 1 --repeats 6",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 6,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 559964,
+            "items": 4480
+          }
+        ],
+        "bundle_bytes": 17536
+      },
+      "total": 793265,
+      "per_vcpu_totals": [
+        296173,
+        497092,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 262014,
+        "scalar-load": 81490,
+        "branch": 77790,
+        "scalar-store": 80781,
+        "vec-config": 63552,
+        "vec-mem": 29989,
+        "vec-arith": 197257,
+        "system": 178,
+        "atomic": 214
+      }
+    }
+  },
+  "steady_state": {
+    "per_call_total": 104328.4,
+    "init_total": 167294.6,
+    "per_call_categories": {
+      "scalar-arith": 46599.39999999651,
+      "scalar-load": 15741.800000000034,
+      "branch": 14913.8000000002,
+      "scalar-store": 15939.200000000283,
+      "vec-config": 10587.0,
+      "vec-mem": 4974.0,
+      "vec-arith": 32876.0,
+      "system": 33.59999999999998,
+      "atomic": 42.600000000000044
+    },
+    "indivisible_pc_deltas": 11868,
+    "note": "per-call = (repeats=1+R minus repeats=1)/R; indivisible deltas indicate run-to-run variation (e.g. barrier spin) and are kept as fractions"
+  },
+  "program_region": {
+    "origins_per_call": {
+      "frame": 14.0,
+      "spill": 580.0,
+      "reload": 3745.0,
+      "scalar-mem": 285.0,
+      "op:swext": 146.0,
+      "const-materialization": 14943.0,
+      "vec-config": 10570.0,
+      "vec-arith": 31475.0,
+      "op:vfncvt": 1.0,
+      "op:smul": 450.0,
+      "op:smove": 26.0,
+      "branch": 3259.0,
+      "op:sdiv": 8.0,
+      "op:ssub": 136.0,
+      "op:sadd": 7072.0,
+      "vec-mem": 3744.0,
+      "op:vunit_load": 516.0,
+      "op:vmand": 648.0,
+      "op:vrgather": 648.0,
+      "op:vfmacc": 96.0,
+      "op:sdivu": 4.0,
+      "op:vunit_store": 8.0,
+      "control": 14.0
+    },
+    "opcodes_per_call": {
+      "frame": 14.0,
+      "sspill": 52.0,
+      "sreload": 1585.0,
+      "sload": 104.0,
+      "swext": 146.0,
+      "sconst": 14943.0,
+      "vsetvli": 10570.0,
+      "s2v": 4849.0,
+      "vmovv": 5441.0,
+      "vfncvt": 1.0,
+      "vextract": 421.0,
+      "smul": 450.0,
+      "smove": 26.0,
+      "br": 181.0,
+      "brc": 3078.0,
+      "sdiv": 8.0,
+      "ssub": 136.0,
+      "sadd": 7072.0,
+      "vid": 1844.0,
+      "vbinx": 5092.0,
+      "vspill": 528.0,
+      "vreload": 2160.0,
+      "vstoreix": 1500.0,
+      "vunit_load": 516.0,
+      "vwaddx0": 1420.0,
+      "sstore": 181.0,
+      "vbin": 8540.0,
+      "vloadix": 2244.0,
+      "vcmp": 1588.0,
+      "vmovmask": 1196.0,
+      "vsel": 940.0,
+      "vmand": 648.0,
+      "vrgather": 648.0,
+      "vred": 136.0,
+      "vfmacc": 96.0,
+      "vunary": 8.0,
+      "sdivu": 4.0,
+      "vunit_store": 8.0,
+      "ret": 14.0
+    },
+    "spill_traffic": {
+      "spill_instructions": 580.0,
+      "reload_instructions": 3745.0,
+      "spill_bytes_model": 2528.0,
+      "reload_bytes_model": 21320.0,
+      "bytes_model_note": "scalar=8B; vector=VLEN/8*lmul at vlmax"
+    },
+    "vsetvli": {
+      "static": {
+        "e64,m1": 1,
+        "e32,m1": 99,
+        "e64,m2": 43,
+        "e16,m1": 21
+      },
+      "dynamic_call": 10570.0
+    },
+    "static": {
+      "instructions": 1702,
+      "frame_bytes": 768,
+      "saved_regs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "spill_slots": 20,
+      "spilled_values": 20,
+      "gprs_used": 25,
+      "vector_regs_used": 22,
+      "vector_bytes_used": 2816
+    }
+  },
+  "runtime_region_per_call": {
+    "_PROCEDURE_LINKAGE_TABLE_": 21.0,
+    "main": 12809.0,
+    "operator_entry": 3732.0,
+    "a100rt_worker_main": 12.0,
+    "a100rt_pool_call": 25.0
+  },
+  "loader_unknown_per_call": 46720.3999999969,
+  "hot_pcs_per_call": [
+    {
+      "pc": 70150,
+      "per_call": 2113.0,
+      "mnemonic": "bne",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70148,
+      "per_call": 2113.0,
+      "mnemonic": "addi",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70144,
+      "per_call": 2112.0,
+      "mnemonic": "bne",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70142,
+      "per_call": 2112.0,
+      "mnemonic": "addi",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70140,
+      "per_call": 2112.0,
+      "mnemonic": "ld",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70136,
+      "per_call": 2112.0,
+      "mnemonic": "ld",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057476,
+      "per_call": 1274.2,
+      "mnemonic": "bgtu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057472,
+      "per_call": 1274.2,
+      "mnemonic": "addi",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057470,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057468,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057466,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057464,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057462,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057460,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057458,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077177057456,
+      "per_call": 1274.2,
+      "mnemonic": "sd",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704216,
+      "per_call": 427.8,
+      "mnemonic": "beqz",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704214,
+      "per_call": 427.8,
+      "mnemonic": "mv",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704210,
+      "per_call": 427.8,
+      "mnemonic": "lbu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704208,
+      "per_call": 427.8,
+      "mnemonic": "bnez",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704206,
+      "per_call": 427.8,
+      "mnemonic": "mv",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704202,
+      "per_call": 427.8,
+      "mnemonic": "lbu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704198,
+      "per_call": 427.8,
+      "mnemonic": "beq",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704194,
+      "per_call": 427.8,
+      "mnemonic": "addi",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704132,
+      "per_call": 246.0,
+      "mnemonic": "bne",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704130,
+      "per_call": 246.0,
+      "mnemonic": "addi",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704128,
+      "per_call": 232.2,
+      "mnemonic": "beqz",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704124,
+      "per_call": 232.2,
+      "mnemonic": "lbu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197704120,
+      "per_call": 232.2,
+      "mnemonic": "add",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693628,
+      "per_call": 214.4,
+      "mnemonic": "bgtu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693624,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693620,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693616,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693612,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693608,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693604,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693600,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693596,
+      "per_call": 214.4,
+      "mnemonic": "sb",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693594,
+      "per_call": 214.4,
+      "mnemonic": "add",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 137077197693590,
+      "per_call": 214.4,
+      "mnemonic": "lbu",
+      "region": "loader/unknown",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    }
+  ],
+  "problems": []
+}

@@ -105,6 +105,32 @@ full evidence.
 - A transform's accept class across the family scan (e.g. 52/990 programs)
   is how you learn what a rule *actually* matches; measure it before claiming
   generality.
+- **A "structural" verdict is lever-specific, not class-specific**
+  (free-exploration round, measured): the sconst mass's recorded
+  "structural" verdict covered HOISTING (P3b, negative twice). The
+  hot-PC join split the same class by FORM and found the immediate fold
+  (single-use `sconst k; sadd(x,k)` -> `addi`) worth -3.32% aggregate —
+  its foldable subset excludes exactly the masses the verdict cited
+  (li 2048 out of the 12-bit window, li 4 feeding vector multiplies).
+  Re-open a closed class only by splitting it on a NEW axis, and cite
+  the closed verdict's exact lever.
+- **Census-predicts-measurement works per-site** (same round): the
+  dynamic-weighted MIR site census (34 sites / 422,400 per call on
+  attention) predicted the paired outcome to within 0.08 points; when
+  the census is per-site and dynamically weighted it is an acceptance
+  instrument, not just triage. And the reverse: a candidate's census
+  can kill it before implementation (the counted-loop reversal's
+  accept class was empty — the induction is load-bearing for lane
+  addressing in every staging loop).
+- **Static second-order effects can look worse than they measure**
+  (same round): the fold made the static vsetvli-dedup picture look
+  WORSE (+7 vsetvli statically) because li writes feed the textual
+  trackers; dynamically the shifts landed in cold regions (-3.17%
+  measured vs -3.25% predicted). Judge on the paired dynamics.
+- **The staging splat CSE** (same round): `ctx.const` shares the sconst
+  but three separate construction sites re-splatted it — the splat
+  cache's (bits, type, active-region) key at each construction site is
+  the fix shape; same-block same-region same-value is one value.
 - **A peephole's own asymptotics are part of its correctness envelope**
   (branch-fuse round, measured): the scan's per-case budget sits AT the
   heaviest identities' compile time (chunk_gdn2 [17] ≈ 164s at HEAD), so an
