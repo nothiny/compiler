@@ -10,9 +10,13 @@ and each closure axis) lives in [LEADS.md](LEADS.md).
 Maintain this block at each round's close — it is the cold-start entry point
 for a new session.
 
-- snapshot taken at the loop-slot-promote round's close (2026-11-16,
-  this commit; campaign round 2 of CAMPAIGN-20261116), on top of the
-  vsl-deaddst round. This round's default change: the allocator's
+- snapshot taken at the loop-slot-promote round's close + its Tier-A
+  repair (2026-11-16; campaign round 2 of CAMPAIGN-20261116: the rule
+  landed at 08acac6, and the Tier-A family scan caught two defects —
+  the >2047-slot scratch/operand collision (a latent emitter bug the
+  220 fresh scalar slots exposed for the first time) and the rewrite's
+  hash-order nondeterminism — both repaired at 146687c, the campaign's
+  final tree), on top of the vsl-deaddst round. This round's default change: the allocator's
   loop-invariant record-base slot promotion is DEFAULT ON
   (`A100C_LOOP_BASE_SLOT=off` restores the in-body base materialization
   byte-identically; the off-control was verified against the saved
