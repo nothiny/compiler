@@ -234,15 +234,18 @@ defects, both root-caused and repaired in the follow-up commit:
 
 Post-repair verification: the 5 failing cases PASS (flash_varlen ×3
 dtypes, parallel_attn_fwd ×2); attention PASS; test_loop_slot_promote
-8/8; the full Tier A family scan + multi-worker re-run at the fixed
-tree (see `evidence/tier-a-rescan2.log`); the paired-set numbers in
-this RECORD were measured at the pre-fix tree — attention, softmax and
-synth streams are byte-identical under the fix, and the five cases
-whose slot NUMBERING changed (fd2, lindrop, matmul16, sm17, sm97 — the
-determinism repair reordered their groups) hold the same instruction
-CLASSES with permuted slots; their per-call totals are unchanged in
-class (the promotion's savings are slot-number-independent). The
-Tier C run at the fixed tree is the binding full-input evidence.
+8/8; **the full Tier A family scan + multi-worker re-run at the fixed
+tree is 177/177 PASS** (`evidence/tier-a-rescan2.log`, the reports
+under `evidence/family-attention/` and `evidence/multiworker/` —
+including the twelve previously-failing flash_varlen/parallel_attn
+cases and softmax_kernel_inner at threads 2/4/8); the paired-set
+numbers in this RECORD were measured at the pre-fix tree — attention,
+softmax and synth streams are byte-identical under the fix, and the
+five cases whose slot NUMBERING changed (fd2, lindrop, matmul16, sm17,
+sm97 — the determinism repair reordered their groups) hold the same
+instruction CLASSES with permuted slots; their per-call totals are
+unchanged in class (the promotion's savings are slot-number-independent).
+The Tier C run at the fixed tree is the binding full-input evidence.
 
 ### Practices (what this round taught)
 

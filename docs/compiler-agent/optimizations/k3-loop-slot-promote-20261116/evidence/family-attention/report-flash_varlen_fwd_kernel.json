@@ -1,7 +1,7 @@
 {
   "schema": "input-regression/v1",
-  "run_id": "lsp-fam-flash_varlen_fwd_kernel",
-  "command": "tools/run_scan.py run --operator suite/dev/flash_varlen_fwd_kernel.py --report docs/compiler-agent/optimizations/k3-loop-slot-promote-20261116/evidence/family-attention/report-flash_varlen_fwd_kernel.json --run-id lsp-fam-flash_varlen_fwd_kernel",
+  "run_id": "lspfix-fam-flash_varlen_fwd_kernel",
+  "command": "tools/run_scan.py run --operator suite/dev/flash_varlen_fwd_kernel.py --report docs/compiler-agent/optimizations/k3-loop-slot-promote-20261116/evidence/family-attention/report-flash_varlen_fwd_kernel.json --run-id lspfix-fam-flash_varlen_fwd_kernel",
   "partial": false,
   "missing_case_ids": [],
   "cases": [
@@ -19,18 +19,22 @@
       ],
       "dtype": "float16",
       "compiled": true,
-      "executed": false,
-      "compared": false,
-      "passed": false,
-      "status": "LAUNCH_FAIL",
-      "detail": "launch: RuntimeError: native process exit -11: ",
+      "executed": true,
+      "compared": true,
+      "passed": true,
+      "status": "PASS",
+      "detail": "",
       "threads": 1,
       "identity": "2c62a5dc67de",
-      "artifact_sha256": "0b826d42a966b70560389e8bf4900642e99c8cb4fddf94d4da4a0d851ccfff79",
-      "artifact_key": "74d6763303c6e27ab4d5c514678a6beb5dadd67a09a47544fd6e30234492ff06",
+      "artifact_sha256": "3b89854963e20b763a4babba408f5974414b74cd2f626303114a4e1f56ae3dc4",
+      "artifact_key": "7bbf56890dd5865cae8e7ed2d71b990bce0edf0d20385fbd62fa0f12c27039b9",
       "cache_hit": false,
-      "launch_seconds": 0.039,
-      "seconds": 26.426
+      "launch_seconds": 0.083,
+      "max_abs_error": {
+        "o_ptr": 0.0001220703125,
+        "softmax_lse_ptr": 4.76837158203125e-07
+      },
+      "seconds": 26.402
     },
     {
       "id": "suite/dev/flash_varlen_fwd_kernel.py#[2, 17, 19, 4, 2, 16]#bfloat16",
@@ -46,18 +50,22 @@
       ],
       "dtype": "bfloat16",
       "compiled": true,
-      "executed": false,
-      "compared": false,
-      "passed": false,
-      "status": "LAUNCH_FAIL",
-      "detail": "launch: RuntimeError: native process exit -11: ",
+      "executed": true,
+      "compared": true,
+      "passed": true,
+      "status": "PASS",
+      "detail": "",
       "threads": 1,
       "identity": "ef50380bf48a",
-      "artifact_sha256": "8ce690de38b1a1a5406a43d5d453776981bebab02014971a058738785df41387",
-      "artifact_key": "dafa83f36992117e5c2922ccc1cc6071a97d6df6aa978c937f5fbd3ae82a7dd1",
+      "artifact_sha256": "12fcb5365ad263ff0e64925114c6ab20889b02f5da78263a95281ed5feb96a30",
+      "artifact_key": "b1a2a003a2378f012a16508979d1675572088e879074154264b323548d326e10",
       "cache_hit": false,
-      "launch_seconds": 0.041,
-      "seconds": 15.869
+      "launch_seconds": 0.085,
+      "max_abs_error": {
+        "o_ptr": 0.0006604492664337158,
+        "softmax_lse_ptr": 0.00010704994201660156
+      },
+      "seconds": 16.039
     },
     {
       "id": "suite/dev/flash_varlen_fwd_kernel.py#[2, 17, 19, 4, 2, 16]#float32",
@@ -75,16 +83,20 @@
       "compiled": true,
       "executed": true,
       "compared": true,
-      "passed": false,
-      "status": "MISMATCH",
-      "detail": "o_ptr: not close to tolerance rtol=0.001, atol=0.001; first bad flat indices [0, 1, 2, 3, 4, 5, 6, 7], e.g. output=np.float32(-0.875) vs reference=np.float32(0.007540067)",
+      "passed": true,
+      "status": "PASS",
+      "detail": "",
       "threads": 1,
       "identity": "3fc97cfad0a5",
-      "artifact_sha256": "d50211de4497147a50f35aeef1d96a03efae5e7156887723ee9a3d0f1c437364",
-      "artifact_key": "5829910fca9f0c9019eb12f347799280b87d77ed8804ddcaf13a34d4d2dcb69f",
+      "artifact_sha256": "1f77fc2c4da02600f894809858213c3868986642665e4e7fb33ca7e6c17110d0",
+      "artifact_key": "8df85bbac028b37f31cc9763f46f5f92cccdd48bfcbb6d2390e128e216287f1d",
       "cache_hit": false,
-      "launch_seconds": 0.055,
-      "seconds": 7.3
+      "launch_seconds": 0.08,
+      "max_abs_error": {
+        "o_ptr": 5.960464477539063e-08,
+        "softmax_lse_ptr": 4.76837158203125e-07
+      },
+      "seconds": 7.361
     },
     {
       "id": "suite/dev/flash_varlen_fwd_kernel.py#[3, 17, 19, 6, 2, 32]#float16",
@@ -100,18 +112,22 @@
       ],
       "dtype": "float16",
       "compiled": true,
-      "executed": false,
-      "compared": false,
-      "passed": false,
-      "status": "LAUNCH_FAIL",
-      "detail": "launch: RuntimeError: native process exit -11: ",
+      "executed": true,
+      "compared": true,
+      "passed": true,
+      "status": "PASS",
+      "detail": "",
       "threads": 1,
       "identity": "9487ab5b53b6",
-      "artifact_sha256": "8c4c813b7aafbe1041b4a7063520e6345b7bd60ec318e4f3b5aefde88f8b01c0",
-      "artifact_key": "dcaf06a1c2d480fae4e542885e123dc4189c86838601db097985d48190854a2d",
+      "artifact_sha256": "94aacde01054f516d3904a21aa35d7d6ee628dfb568d7ba42608b355ce2c1eec",
+      "artifact_key": "fa57f3038b1440202392335a90e29f94f71fa87dc6569c6eacfa465c084ea681",
       "cache_hit": false,
-      "launch_seconds": 0.043,
-      "seconds": 27.133
+      "launch_seconds": 0.123,
+      "max_abs_error": {
+        "o_ptr": 0.0001220703125,
+        "softmax_lse_ptr": 4.76837158203125e-07
+      },
+      "seconds": 27.545
     },
     {
       "id": "suite/dev/flash_varlen_fwd_kernel.py#[3, 17, 19, 6, 2, 32]#bfloat16",
@@ -127,18 +143,22 @@
       ],
       "dtype": "bfloat16",
       "compiled": true,
-      "executed": false,
-      "compared": false,
-      "passed": false,
-      "status": "LAUNCH_FAIL",
-      "detail": "launch: RuntimeError: native process exit -11: ",
+      "executed": true,
+      "compared": true,
+      "passed": true,
+      "status": "PASS",
+      "detail": "",
       "threads": 1,
       "identity": "456d39baad9e",
-      "artifact_sha256": "51a3aee574f1cb007e339fec995a903022320c4aa4e357b9ef4c5b822e68cdcb",
-      "artifact_key": "89ed1e451c6ce802b96bd222d78d9bbe1fef9a259f6a7b80acdc5f6ce8ca611b",
+      "artifact_sha256": "2577e65fb1576eb0afb60e229ea4dafa499964c700812c7b64d7fea450a5a177",
+      "artifact_key": "6c8e312d051b499558b769730eaed0acae879637cd8633d7ed2c5a0955d9453c",
       "cache_hit": false,
-      "launch_seconds": 0.042,
-      "seconds": 15.043
+      "launch_seconds": 0.147,
+      "max_abs_error": {
+        "o_ptr": 0.0007532387971878052,
+        "softmax_lse_ptr": 0.00010061264038085938
+      },
+      "seconds": 15.626
     },
     {
       "id": "suite/dev/flash_varlen_fwd_kernel.py#[3, 17, 19, 6, 2, 32]#float32",
@@ -156,16 +176,20 @@
       "compiled": true,
       "executed": true,
       "compared": true,
-      "passed": false,
-      "status": "MISMATCH",
-      "detail": "o_ptr: not close to tolerance rtol=0.001, atol=0.001; first bad flat indices [0, 1, 2, 3, 4, 5, 6, 7], e.g. output=np.float32(-0.875) vs reference=np.float32(-0.017426768)",
+      "passed": true,
+      "status": "PASS",
+      "detail": "",
       "threads": 1,
       "identity": "9e16625a220a",
-      "artifact_sha256": "58f43ab3a52b5d3a2b8d0c886a1fe46d109b05063fc65e7dbcdb6afa831a363c",
-      "artifact_key": "e61db4897f867725c021f9b0e4d8f8e54f91d3a83785d01abef0b14996e298f6",
+      "artifact_sha256": "d4e318d8998ea91ea8042cfb857c6e08d6f4fc91944e7d33c9e691f9d966d6f3",
+      "artifact_key": "c83ce04dbc8620b17405813d493494d910adc05e40f69fc1641ed68f631313af",
       "cache_hit": false,
-      "launch_seconds": 0.05,
-      "seconds": 6.725
+      "launch_seconds": 0.15,
+      "max_abs_error": {
+        "o_ptr": 5.960464477539063e-08,
+        "softmax_lse_ptr": 2.384185791015625e-07
+      },
+      "seconds": 6.994
     }
   ]
 }
