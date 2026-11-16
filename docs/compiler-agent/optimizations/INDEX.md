@@ -10,17 +10,21 @@ and each closure axis) lives in [LEADS.md](LEADS.md).
 Maintain this block at each round's close — it is the cold-start entry point
 for a new session.
 
-- snapshot taken at the vsl-deaddst round's close (2026-11-16, this
-  commit; campaign round 1 of CAMPAIGN-20261116), on top of the
-  free-exploration round. This round's default change: the emitter's
-  dead-vl exact-dedup widening is DEFAULT ON
-  (`A100C_VSL_DEADDST=off` restores the dst-equality-only dedup
+- snapshot taken at the loop-slot-promote round's close (2026-11-16,
+  this commit; campaign round 2 of CAMPAIGN-20261116), on top of the
+  vsl-deaddst round. This round's default change: the allocator's
+  loop-invariant record-base slot promotion is DEFAULT ON
+  (`A100C_LOOP_BASE_SLOT=off` restores the in-body base materialization
   byte-identically; the off-control was verified against the saved
-  pre-change attention artifact). All prior defaults stand (imm fold,
-  splat CSE, arg<->param coalescing, mir-loop-predicate).
+  R1-tree attention artifact). All prior defaults stand (vsl-deaddst
+  widening, imm fold, splat CSE, arg<->param coalescing,
+  mir-loop-predicate).
 - the paired baselines in `tools/optimization/paired_cases.json` are
-  this round's default-configuration numbers (aggregate -2.44% per-call
-  / -2.64% program-region vs the previous close; all 8 cases improve).
+  this round's default-configuration numbers (aggregate -11.06% per-call
+  / -7.57% program-region vs the previous close; 7 of 8 improve, sm97
+  +1.00%/+1.79% recorded -- see the round's RECORD and
+  LEADS SM97-LSP-REGRESSION). Campaign cumulative vs the campaign start
+  fe500dd: -13.23% per-call / -10.01% program-region.
 - latest full-input regression: run `immfold-full` (the imm-fold-only
   tree, all 2,734 cases, cold compile, 4 parallel operator shards) —
   2,728/2,734 PASS + the six pre-existing TIMEOUTs (complex_svd [17] ×3,
@@ -29,11 +33,12 @@ for a new session.
   `final-full` (imm-fold + splat CSE, all 2,734 cases) completed with
   the identical result: 2,728 PASS + the same six pre-existing
   TIMEOUTs, zero new non-PASS. Budget-marginal gdn2 [17] f16 cold compile 158.1s at
-  the fold tree (faster again); at the vsl-deaddst tree 147.4s.
+  the fold tree; 147.4s at the vsl-deaddst tree; 128.8s at the
+  loop-slot-promote tree (the promotion removes allocator work).
 - full-input at THIS round: **DEFERRED to the campaign's closing
-  combined-tree run** (the amortization ledger — this round's diff set
-  is corpus-wide, so the incremental tier degenerates to the full run;
-  one journaled run on the final campaign tree clears it).
+  combined-tree run** (the amortization ledger -- this round and round 1
+  both ship default-configuration changes with corpus-wide diff sets;
+  one journaled run on the final campaign tree clears both).
 - revision ids recorded before 2026-11-16 may dangle: git history was
   rewritten twice; map old ids through `docs/compiler-agent/GIT_HISTORY_REWRITE.json`
   and `docs/compiler-agent/GIT_HISTORY_REWRITE-2.json` before binding any
@@ -46,6 +51,7 @@ for a new session.
 
 | id | record | transformation | IR/structure | outcome |
 |---|---|---|---|---|
+| OPT-2026-11-16-K3-LOOP-SLOT-PROMOTE | [k3-loop-slot-promote-20261116/RECORD.md](k3-loop-slot-promote-20261116/RECORD.md) | the loop-invariant record-base slot promotion (campaign round 2, DEFAULT ON, A100C_LOOP_BASE_SLOT=off restores byte-identically): inside a natural loop, a `k = sconst c; sb = sadd(ws, k)` site re-executes every iteration although ws + c is loop-invariant; per (loop, ws, c) group the rewrite MOVES one site's selected sconst+sadd pair to the loop's unique external entry block (selection entries stay valid -- position-independent), appends an sspill to a fresh frame slot, and rewrites every site's uses to per-block sreloads; pressure-free by construction (the fill is spilled at definition, the ws pointer's in-loop uses vanish) -- the NEW AXIS vs the closed MIR-LICM verdict (register-pressure perturbation) | the allocation stage's pre-coloring rewrite in a100c/backend/allocate.py (_promote_loop_bases, reusing the rotation pass's natural-loop analysis read-only); no new IR, pass or stage; the only new MIR ops are sspill/sreload (the emitter's allocator-inserted forms, the T029 precedent) | accepted: 7 of 8 paired cases improve -- attention -11.91%/-7.66% (per-call/program-region), sm17 -11.98/-10.00, synth -11.70/-1.99, lindrop -9.44/-7.55, fd2 -9.30/-9.04, softmax/matmul16 -3..-4; aggregate -11.06% per-call / -7.57% program-region; CAMPAIGN CUMULATIVE -13.23%/-10.01% vs fe500dd; ONE recorded regression: sm97 (softmax_kernel_inner [97] f16, the smallest case) +1.00%/+1.79% -- LEADS row SM97-LSP-REGRESSION with the fill-cost/threshold axis; correctness 32/32, witnesses 8/8 --witness-mode, off-control byte-identical vs the R1-tree artifact, gdn2 [17] f16 cold compile 128.8s (FASTER than the 147.4s R1 tree and the 158-176s band -- removing 58 in-body sites shrank the allocator's work); test_loop_slot_promote 8/8; full-input DEFERRED to the campaign's closing combined-tree run (with round 1's deferral) |
 | OPT-2026-11-16-K3-VSL-DEADDST | [k3-vsl-deaddst-20261116/RECORD.md](k3-vsl-deaddst-20261116/RECORD.md) | the dead-vl exact-dedup widening (campaign round 1, DEFAULT ON, A100C_VSL_DEADDST=off restores byte-identically): a config-redundant vsetvli whose vl-result dst DIFFERS from the previous setter's is removed when the vl result is MIR-dead module-wide (the exact def-use count over operands and br/brc edge args, keyed by the op index reaching the emitted line's [opN] annotation) -- the allocator's free choice of a fresh dead dst per setter no longer blocks a removal whose only observable effect is that dead write; fired counter in the artifact emission stats (peephole_vsl_deaddst.fired), the two-li AVL residue recorded as the observable decline class | the emitter's exact-dedup arm in _peephole (a100c/backend/emit.py) + the dead-set computation in _Emitter; no new IR, pass or stage; the MIR-dead proof reuses the branch-fuse def-use pattern | accepted: ALL 8 paired cases improve, zero regressions -- attention -3.20%/-3.51% (per-call/program-region; the site census predicted -3.21%, 0.01-point calibration), sm17 -2.40/-2.90, sm97 -1.88/-2.15, fd2 -1.28/-1.70, synth/lindrop/matmul16/softmax -0.7..-1.3 program-region; aggregate -2.44% per-call / -2.64% program-region; accept class corpus-wide (fires on every paired case, lindrop 93 sites); correctness 32/32 (2 configs x t1/t4), witnesses 8/8 --witness-mode, off-control byte-identical vs the pre-change artifact, gdn2 inter_solve_fused [17] f16 cold compile 147.4s (inside the 158-176s band, no measurable cost); test_vsl_deaddst 8/8; full-input DEFERRED to the campaign's closing combined-tree run (amortization ledger; the diff set is corpus-wide) |
 | OPT-2026-11-16-K3-IMM-FOLD | [k3-imm-fold-20261116/RECORD.md](k3-imm-fold-20261116/RECORD.md) | the free-exploration round, three outcomes: (1) the immediate fold (DEFAULT ON, A100C_IMM_FOLD=off restores byte-identically) -- a single-use sconst whose sole reader is the rs2 of the immediately-following sadd/ssub folds into the consumer's I-format immediate (li+add -> addi/addiw), the branch-fuse architecture (module-wide MIR def-use single-use proof + emission-time physical pair verification + fired/declined counters per reason: consumer/multi-use/range/mismatch); (2) the staging splat CSE (rides A100C_LOCAL_MATERIALIZATION=off, LM-off rollback verified byte-identical via stash) -- the same constant splatted twice in one block and region is one value (the (bits, type, active-region) splat-cache key), routed through three construction sites (_staging_const, the index-decomposition _splat, the broadcast-of-constant path); (3) the counted-loop reversal DESIGNED AND DECLINED by census -- the induction is load-bearing for lane addressing in every staging loop, the strict form's accept class is empty | the emitter's post-allocation stream + the module-wide MIR def-use (the fold); the lowering's per-block ctx caches (the CSE); no new IR, pass, stage or contract change in either landed candidate | accepted: the fold is -0.42..-4.42% per-call on ALL 8 paired cases (aggregate -3.32%; attention -2.90% / program-region -3.17% against a site census that predicted -3.25%; linear-dropout -4.42%) with correctness 32/32 (2 configs x t1/t4), witnesses 8/8 with --witness-mode, multi-worker 81/81 at 2/4/8, off-control byte-identical, and the budget-marginal gdn2 [17] f16 cold compile FASTER (158.1s vs 161.4s); the CSE is -0.69% per-call on attention in isolation (s2v class -98,304/call, static duplicates 76->0 across the paired set, s2v ops 52->44 on attention), correctness 32/32 on the final tree; test_imm_fold (9 checks) and test_s2v_cse (5 checks) declared and green; the round's second-order lesson: the fold made the static vsetvli-dedup picture look worse but measured dynamically negligible -- judge on paired dynamics, not static deltas |
 | OPT-2026-11-16-K3-ALLOCATOR-STABILITY | [k3-allocator-stability-20261116/RECORD.md](k3-allocator-stability-20261116/RECORD.md) | the allocator's arg↔param coalescing preference (DEFAULT ON, A100C_ARG_COALESCE=off restores byte-identically): the greedy coloring in `_try_color` tries a position-matched buddy's register across a branch edge first (back-edge buddies first), every interference/avoid/span/T042 check still gating, fired/blocked/uncolored counters in stages.allocation -- plus the promotion of mir-loop-predicate to DEFAULT ON (A100C_MIRPASS_PRED=off restores; contract-revised through ARCHITECTURE_CONSTRAINTS.json + the AGENTS.md re-render) once the diagnosis proved the rotation blocker was NOT interference but candidate-order freedom | the allocator's greedy coloring over the existing interference graph (branch_args + the block-index back-edge test); no new IR, pass or stage; a candidate-order term, not a coalescing phase | accepted: the preference alone is -1.07..-2.93% program-region on all 8 paired cases (aggregate per-call -2.00%, zero regressions; attention static mv 96→40, dynamic mv -289,281/call -61% and j -321,536/call -72% at the final default); the rotation's marginal on the coalescing allocator flips to -1.49% aggregate (positive 7/8, softmax_log inside its envelope) vs the pre-flip +0.04% -- the +120,320 mv perturbation reproduced to the instruction this round and attributed per-loop (no interference edge on any loser loop; the head block was a renaming buffer whose coincidence was luck); the final default is -3.45% vs the rotation round's close; correctness 32/32 (8 cases × 2 configs × t1/t4), witnesses 8/8 with --witness-mode, multi-worker 81/81 at 2/4/8, both off-controls byte-identical at the canonical identity, budget-marginal gdn2 [17] f16 cold compile 161.4s (faster than the 167.4s baseline, inside the 600s budget); test_arg_coalesce declared and green, test_mir_passes flipped with the default; architecture-check's pre-existing schema drift (branch-fuse round's record) re-verified identical at HEAD via stash and recorded |

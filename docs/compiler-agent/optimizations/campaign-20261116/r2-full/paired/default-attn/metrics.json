@@ -1,0 +1,667 @@
+{
+  "schema": "a100c-matmul-metrics/v1",
+  "case": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+  "threads": 1,
+  "seed": 30,
+  "steady_repeats": 5,
+  "artifact": {
+    "key": "6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4",
+    "sha256": "d6b83dd7bc326a82425a1d1350ff306acd4d48853c2b6ca99696c062c2bf20e2",
+    "identity": "f0cf25b0701c3d2b",
+    "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4"
+  },
+  "environment": {
+    "qemu": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64",
+    "qemu_version": "qemu-riscv64 version 10.0.2",
+    "cpu": "max,vlen=1024,elen=64,vext_spec=v1.0",
+    "plugin": "/home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so"
+  },
+  "asm_join": {
+    "listing_instruction_rows": 1358,
+    "program_instructions": 1358,
+    "affine_offset": 70918,
+    "region": [
+      70918,
+      75712
+    ],
+    "byte_identity": true
+  },
+  "runs": {
+    "r1": {
+      "repeats": 1,
+      "exit_code": 0,
+      "wall_s": 0.927,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=docs/compiler-agent/optimizations/campaign-20261116/r2-full/paired/default-attn/counts.r1.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4/operator_exec --bundle /tmp/a100-native-case-owrdsoyf/bundle.bin --threads 1 --repeats 1",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 1,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 245262,
+            "items": 6569984
+          }
+        ],
+        "bundle_bytes": 262912
+      },
+      "total": 11458732,
+      "per_vcpu_totals": [
+        200538,
+        11258194,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 3022828,
+        "scalar-load": 1020935,
+        "branch": 509946,
+        "scalar-store": 103700,
+        "vec-config": 1963023,
+        "vec-mem": 1065071,
+        "vec-arith": 3772933,
+        "system": 140,
+        "atomic": 156
+      }
+    },
+    "r2": {
+      "repeats": 6,
+      "exit_code": 0,
+      "wall_s": 4.997,
+      "command": "/home/i_yinzida/.local/opt/a100/jdsk-qemu-10.0.2/bin/qemu-riscv64 -L /home/i_yinzida/.local/opt/a100/toolchain-1.1.2/sysroot -cpu max,vlen=1024,elen=64,vext_spec=v1.0 -plugin /home/i_yinzida/compiler-a100-experiment-001/tools/profiling/full_instruction_counts.so,out=docs/compiler-agent/optimizations/campaign-20261116/r2-full/paired/default-attn/counts.r2.json /home/i_yinzida/compiler-a100-experiment-001/a100c/cache/6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4/operator_exec --bundle /tmp/a100-native-case-owrdsoyf/bundle.bin --threads 1 --repeats 6",
+      "stdout_last_json": {
+        "runtime": "a100rt/v1",
+        "status": "ok",
+        "threads": 1,
+        "repeats": 6,
+        "pool_initializations": 1,
+        "repeats_all_equal": true,
+        "workers": [
+          {
+            "id": 0,
+            "guest_tid": 245815,
+            "items": 6569984
+          }
+        ],
+        "bundle_bytes": 262912
+      },
+      "total": 68798042,
+      "per_vcpu_totals": [
+        1267108,
+        67530934,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "categories": {
+        "scalar-arith": 18121193,
+        "scalar-load": 6223480,
+        "branch": 3209526,
+        "scalar-store": 441750,
+        "vec-config": 11776793,
+        "vec-mem": 6387311,
+        "vec-arith": 22637593,
+        "system": 180,
+        "atomic": 216
+      }
+    }
+  },
+  "steady_state": {
+    "per_call_total": 11467862.0,
+    "init_total": -9130.0,
+    "per_call_categories": {
+      "scalar-arith": 3033345.200000374,
+      "scalar-load": 1049619.5999999584,
+      "branch": 547169.5999999602,
+      "scalar-store": 77149.19999999649,
+      "vec-config": 1962754.0,
+      "vec-mem": 1064448.0,
+      "vec-arith": 3772932.0,
+      "system": 33.999999999999986,
+      "atomic": 43.00000000000002
+    },
+    "indivisible_pc_deltas": 11870,
+    "note": "per-call = (repeats=1+R minus repeats=1)/R; indivisible deltas indicate run-to-run variation (e.g. barrier spin) and are kept as fractions"
+  },
+  "program_region": {
+    "origins_per_call": {
+      "frame": 14.0,
+      "spill": 32271.0,
+      "reload": 966668.0,
+      "scalar-mem": 31814.0,
+      "op:swext": 34835.0,
+      "const-materialization": 1544195.0,
+      "vec-config": 1962498.0,
+      "vec-arith": 3307011.0,
+      "op:vfncvt": 165377.0,
+      "op:smul": 79363.0,
+      "op:smove": 8194.0,
+      "branch": 481283.0,
+      "op:sdivu": 2560.0,
+      "op:ssub": 35328.0,
+      "op:sdiv": 1024.0,
+      "op:slt": 8704.0,
+      "op:sadd": 892416.0,
+      "vec-mem": 929792.0,
+      "op:vunit_load": 132096.0,
+      "op:vfwcvt": 296448.0,
+      "op:vfmacc": 3584.0,
+      "op:vunit_store": 2048.0,
+      "control": 14.0
+    },
+    "opcodes_per_call": {
+      "frame": 14.0,
+      "sspill": 32271.0,
+      "sreload": 966668.0,
+      "sload": 8261.0,
+      "swext": 34835.0,
+      "sconst": 1544195.0,
+      "vsetvli": 1962498.0,
+      "s2v": 425985.0,
+      "vmovv": 462849.0,
+      "vfncvt": 165377.0,
+      "vextract": 83969.0,
+      "smul": 79363.0,
+      "smove": 8194.0,
+      "br": 19969.0,
+      "brc": 461314.0,
+      "sdivu": 2560.0,
+      "ssub": 35328.0,
+      "sdiv": 1024.0,
+      "slt": 8704.0,
+      "sadd": 892416.0,
+      "vid": 302080.0,
+      "vbinx": 997888.0,
+      "vstoreix": 366080.0,
+      "sstore": 23553.0,
+      "vloadix": 563712.0,
+      "vunit_load": 132096.0,
+      "vfwcvt": 296448.0,
+      "vcmp": 68096.0,
+      "vmovmask": 133632.0,
+      "vsel": 68096.0,
+      "vbin": 664576.0,
+      "vwaddx0": 65536.0,
+      "vred": 33792.0,
+      "vfmacc": 3584.0,
+      "vunary": 512.0,
+      "vunit_store": 2048.0,
+      "ret": 14.0
+    },
+    "spill_traffic": {
+      "spill_instructions": 32271.0,
+      "reload_instructions": 966668.0,
+      "spill_bytes_model": 258168.0,
+      "reload_bytes_model": 7733344.0,
+      "bytes_model_note": "scalar=8B; vector=VLEN/8*lmul at vlmax"
+    },
+    "vsetvli": {
+      "static": {
+        "e64,m1": 1,
+        "e32,m1": 55,
+        "e64,m2": 26,
+        "e16,m1": 19
+      },
+      "dynamic_call": 1962498.0
+    },
+    "static": {
+      "instructions": 1358,
+      "frame_bytes": 736,
+      "saved_regs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "spill_slots": 78,
+      "spilled_values": 20,
+      "gprs_used": 25,
+      "vector_regs_used": 11,
+      "vector_bytes_used": 1408
+    }
+  },
+  "runtime_region_per_call": {
+    "_PROCEDURE_LINKAGE_TABLE_": 21.0,
+    "main": 198418.0,
+    "operator_entry": 336896.0,
+    "a100rt_worker_main": 12.0,
+    "a100rt_pool_call": 25.0
+  },
+  "loader_unknown_per_call": 54585.59999999751,
+  "hot_pcs_per_call": [
+    {
+      "pc": 70150,
+      "per_call": 32769.0,
+      "mnemonic": "bne",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 70148,
+      "per_call": 32769.0,
+      "mnemonic": "addi",
+      "region": "main",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75514,
+      "per_call": 32768.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11 ; op=1389",
+      "text": "blt t1, s1, .Lkrrows24.body  # [op1389] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11"
+    },
+    {
+      "pc": 75510,
+      "per_call": 32768.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11 ; op=1387",
+      "text": "addi t2, t2, 256  # [op1387] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11"
+    },
+    {
+      "pc": 75508,
+      "per_call": 32768.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11 ; op=1385",
+      "text": "addi t1, t1, 1  # [op1385] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11"
+    },
+    {
+      "pc": 75504,
+      "per_call": 32768.0,
+      "mnemonic": "vfadd.vv",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbin",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11 ; op=1383",
+      "text": "vfadd.vv v1, v1, v2  # [op1383] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11"
+    },
+    {
+      "pc": 75500,
+      "per_call": 32768.0,
+      "mnemonic": "vle32.v",
+      "region": "program",
+      "origin": "op:vunit_load",
+      "opcode": "vunit_load",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11 ; op=1382",
+      "text": "vle32.v v2, 0(t2)  # [op1382] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11"
+    },
+    {
+      "pc": 75496,
+      "per_call": 32768.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11 ; op=1381",
+      "text": "vsetvli t3, x0, e32, m1, ta,ma  # [op1381] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:11"
+    },
+    {
+      "pc": 75354,
+      "per_call": 32768.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=1341",
+      "text": "blt t1, t0, .Lchunk22_body  # [op1341] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1"
+    },
+    {
+      "pc": 75350,
+      "per_call": 32768.0,
+      "mnemonic": "addiw",
+      "region": "operator_entry",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75348,
+      "per_call": 32768.0,
+      "mnemonic": "lui",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=1338",
+      "text": "li t0, 2048  # [op1338] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1"
+    },
+    {
+      "pc": 75344,
+      "per_call": 32768.0,
+      "mnemonic": "addw",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=1337",
+      "text": "addw t1, t1, t0  # [op1337] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1"
+    },
+    {
+      "pc": 75340,
+      "per_call": 32768.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1 ; op=1336",
+      "text": "addi a1, a1, 32  # [op1336] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:20:1"
+    },
+    {
+      "pc": 75336,
+      "per_call": 32768.0,
+      "mnemonic": "vsuxei64.v",
+      "region": "program",
+      "origin": "vec-mem",
+      "opcode": "vstoreix",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1334",
+      "text": "vsuxei64.v v1, (t2), v2  # [op1334] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75332,
+      "per_call": 32768.0,
+      "mnemonic": "ld",
+      "region": "program",
+      "origin": "reload",
+      "opcode": "sreload",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1333",
+      "text": "ld t2, 552(sp)  # [op1333] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75328,
+      "per_call": 32768.0,
+      "mnemonic": "vfmul.vv",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbin",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1330",
+      "text": "vfmul.vv v1, v1, v4  # [op1330] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75324,
+      "per_call": 32768.0,
+      "mnemonic": "vluxei64.v",
+      "region": "program",
+      "origin": "vec-mem",
+      "opcode": "vloadix",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1329",
+      "text": "vluxei64.v v4, (t2), v2  # [op1329] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75320,
+      "per_call": 32768.0,
+      "mnemonic": "ld",
+      "region": "program",
+      "origin": "reload",
+      "opcode": "sreload",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1328",
+      "text": "ld t2, 544(sp)  # [op1328] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75316,
+      "per_call": 32768.0,
+      "mnemonic": "vluxei64.v",
+      "region": "program",
+      "origin": "vec-mem",
+      "opcode": "vloadix",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1325",
+      "text": "vluxei64.v v1, (t2), v2  # [op1325] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75312,
+      "per_call": 32768.0,
+      "mnemonic": "ld",
+      "region": "program",
+      "origin": "reload",
+      "opcode": "sreload",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1324",
+      "text": "ld t2, 536(sp)  # [op1324] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75308,
+      "per_call": 32768.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1323",
+      "text": "vsetvli t2, x0, e32, m1, ta,ma  # [op1323] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75304,
+      "per_call": 32768.0,
+      "mnemonic": "vmul.vx",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbinx",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1322",
+      "text": "vmul.vx v2, v2, t2  # [op1322] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75302,
+      "per_call": 32768.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1321",
+      "text": "li t2, 4  # [op1321] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75298,
+      "per_call": 32768.0,
+      "mnemonic": "vadd.vx",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbinx",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1320",
+      "text": "vadd.vx v2, v2, t1  # [op1320] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75294,
+      "per_call": 32768.0,
+      "mnemonic": "vid.v",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vid",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1319",
+      "text": "vid.v v2  # [op1319] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75290,
+      "per_call": 32768.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1318",
+      "text": "vsetvli t2, x0, e64, m2, ta,ma  # [op1318] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75286,
+      "per_call": 32768.0,
+      "mnemonic": "addi",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1317",
+      "text": "li t0, 32  # [op1317] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75186,
+      "per_call": 32768.0,
+      "mnemonic": "bgt",
+      "region": "program",
+      "origin": "branch",
+      "opcode": "brc",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1291",
+      "text": "blt t1, t0, .Lstg21_body  # [op1291] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75182,
+      "per_call": 32768.0,
+      "mnemonic": "addiw",
+      "region": "operator_entry",
+      "origin": null,
+      "opcode": null,
+      "loc": null,
+      "text": null
+    },
+    {
+      "pc": 75180,
+      "per_call": 32768.0,
+      "mnemonic": "lui",
+      "region": "program",
+      "origin": "const-materialization",
+      "opcode": "sconst",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1289",
+      "text": "li t0, 2048  # [op1289] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75176,
+      "per_call": 32768.0,
+      "mnemonic": "addw",
+      "region": "program",
+      "origin": "op:sadd",
+      "opcode": "sadd",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1288",
+      "text": "addw t1, t1, t0  # [op1288] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75172,
+      "per_call": 32768.0,
+      "mnemonic": "vsuxei64.v",
+      "region": "program",
+      "origin": "vec-mem",
+      "opcode": "vstoreix",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1287",
+      "text": "vsuxei64.v v1, (t2), v2  # [op1287] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75168,
+      "per_call": 32768.0,
+      "mnemonic": "ld",
+      "region": "program",
+      "origin": "reload",
+      "opcode": "sreload",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1286",
+      "text": "ld t2, 528(sp)  # [op1286] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75164,
+      "per_call": 32768.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1285",
+      "text": "vsetvli t2, x0, e32, m1, ta,ma  # [op1285] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75160,
+      "per_call": 32768.0,
+      "mnemonic": "vmul.vx",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbinx",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1284",
+      "text": "vmul.vx v2, v2, t2  # [op1284] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75156,
+      "per_call": 32768.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1283",
+      "text": "vsetvli s1, x0, e64, m2, ta,ma  # [op1283] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75152,
+      "per_call": 32768.0,
+      "mnemonic": "vluxei64.v",
+      "region": "program",
+      "origin": "vec-mem",
+      "opcode": "vloadix",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1282",
+      "text": "vluxei64.v v1, (s1), v4  # [op1282] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75148,
+      "per_call": 32768.0,
+      "mnemonic": "ld",
+      "region": "program",
+      "origin": "reload",
+      "opcode": "sreload",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1281",
+      "text": "ld s1, 520(sp)  # [op1281] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75144,
+      "per_call": 32768.0,
+      "mnemonic": "vsetvli",
+      "region": "program",
+      "origin": "vec-config",
+      "opcode": "vsetvli",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1280",
+      "text": "vsetvli s1, x0, e32, m1, ta,ma  # [op1280] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    },
+    {
+      "pc": 75140,
+      "per_call": 32768.0,
+      "mnemonic": "vmul.vx",
+      "region": "program",
+      "origin": "vec-arith",
+      "opcode": "vbinx",
+      "loc": "/home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18 ; op=1279",
+      "text": "vmul.vx v4, v6, t2  # [op1279] /home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py:53:18"
+    }
+  ],
+  "problems": []
+}

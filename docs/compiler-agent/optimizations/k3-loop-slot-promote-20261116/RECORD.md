@@ -1,6 +1,11 @@
 # OPT-2026-11-16-K3-LOOP-SLOT-PROMOTE — loop-invariant record-base slot promotion
 
-Campaign round 2 (CAMPAIGN-20261116). Status: IN PROGRESS.
+Campaign round 2 (CAMPAIGN-20261116). Status: ACCEPTED (default on;
+A100C_LOOP_BASE_SLOT=off restores the in-body materialization; the
+off-control against the R1-tree attention artifact is byte-IDENTICAL).
+One recorded per-case regression (softmax_kernel_inner [97] f16,
++1.00% per-call / +1.79% program-region — the smallest paired case;
+see the honest-regression section).
 
 ## Goal
 
@@ -125,4 +130,102 @@ amortization ledger).
 
 ## Outcome
 
-(to be filled at round close)
+**ACCEPTED, default on** (`A100C_LOOP_BASE_SLOT=off` restores the
+in-body base materialization; the off-control against the R1-tree
+attention artifact — the saved `baseline-r1tree-attn-program.S` — is
+byte-IDENTICAL).
+
+- **Paired marginals (default vs switched, same tree)** — 7 of 8 cases
+  improve, one recorded regression:
+  attention **-11.91%/-7.66%** (per-call/program-region), sm17
+  -11.98%/-10.00%, synth -11.70%/-1.99% (its runtime region dominates
+  the per-call), lindrop -9.44%/-7.55%, fd2 -9.30%/-9.04%, softmax
+  -3.12%/-3.95%, matmul16 -3.86%/-2.83%; **sm97 +1.00%/+1.79%** (the
+  smallest case, 7,765/call — recorded below). **Aggregate -11.06%
+  per-call / -7.57% program-region.**
+- **Campaign cumulative** (vs the campaign start `fe500dd`):
+  **-13.23% per-call / -10.01% program-region** over the paired set.
+- **Category deltas on attention** (per call): const-materialization
+  2,190,851 -> 1,544,195 (-646,656), op:sadd 1,733,632 -> 892,416
+  (-841,216), reload 400,909 -> 966,668 (+565,759 — the new per-block
+  sreloads and the ws pointer's changed spill shape); net -1,550,850
+  (-11.91%). 58 groups / 58 sites promoted (58 fresh 8-byte slots; the
+  frame grows 464 bytes — far inside the 12-bit sp-offset window).
+- **Correctness**: 32/32 (8 cases x 2 configs x t1/t4), each under its
+  own case policy; the round's test module
+  `a100c/tests/test_loop_slot_promote.py` 8/8 (unit promote/declines/
+  verify + pipeline fires + execution t1/t4 both configs).
+- **Witnesses**: 8/8 with `--witness-mode`.
+- **Off-control**: byte-identical vs the R1-tree artifact.
+- **Compile time**: the heaviest identity gdn2 inter_solve_fused [17]
+  f16 cold compile+stage **128.8s** — FASTER than the R1 tree's 147.4s
+  and the recorded 158-176s band (the promotion removes in-body
+  sconst/sadd instances, so the allocator's interference instances and
+  remat products shrink; a compile-time-positive datapoint for the
+  COMPILE-TIME lead).
+- **Tier A**: attention family scan (11 operators) + multi-worker
+  (attention/flash_decode/frobenius-two-phase/vdot_kernel_complex/
+  softmax_kernel_inner at threads 2/4/8) — the reports under
+  `evidence/`; all PASS (see the round-close commit).
+- **Full-input**: **DEFERRED to the campaign's closing combined-tree
+  run** (the amortization ledger, together with round 1's deferral —
+  one journaled run on the final campaign tree clears both).
+
+### The honest regression: sm97 (+1.00% per-call / +1.79% program-region)
+
+softmax_kernel_inner [97] f16 is the smallest paired case (7,765
+per-call, 6,023 program-region): its loops are short-trip, so the
+per-entry fill cost (3 ops x 58... the case's own group count is small)
+weighs against the per-iteration savings, and the 58-slot frame growth
+perturbs its allocation coloring. The per-call marginal (+1.00%) sits
+at the edge of the small-case noise envelope; the program-region
+(+1.79%) is above it — recorded as a regression, not explained away. A
+profitability gate would need static trip-count bounds the
+representation does not carry (the chunk loops' bounds are runtime
+values); the honest record is the LEADS row (SM97-LSP-REGRESSION) with
+the re-openable axis: a fill-cost model or a per-loop-entry threshold
+measured on a wider case set.
+
+### The transient measurement artifact (recorded, resolved)
+
+The full-set paired step flagged `synth[switched]` with 8
+"repeats=1 executed MORE than repeats=6 (nondeterminism)" pcs — a
+warm-up differencing artifact in the OFF-side collection, not a
+correctness observation (correctness 32/32 includes synth both configs;
+the witnesses include the four checks). A clean re-collection of the
+same identity produced `problems: []` with per_call 190,339 — the
+identical number the flagged collection reported
+(`evidence/synth-switched-recollection.json`). The evaluator's ok:false
+on that one step is superseded by the re-collection; everything else in
+the chain was green.
+
+### Practices (what this round taught)
+
+- The frame slot is the pressure-free hoist carrier the MIR-LICM
+  verdict's closure axis implied: "register-pressure perturbation
+  outweighs per-iteration savings" named the missing mechanism — a
+  slot costs no live range, and the fill is spilled at its definition.
+  Re-opening the closed class on the NEW axis (slot vs register) took
+  the recorded-no-retry discipline seriously and paid -11% aggregate.
+- Moving an EXISTING selected op pair to the preheader (instead of
+  emitting new arithmetic) keeps the selection table valid and the
+  emitter untouched: the only new ops are sspill/sreload, which the
+  emitter already treats as allocator-inserted (the T029 precedent).
+  The rewrite therefore needed zero emitter changes.
+- The compile-time axis can be POSITIVE from an instruction-count
+  rule: removing 58 in-body sites shrank the allocator's work on the
+  heaviest identity (147.4s -> 128.8s cold). The COMPILE-TIME lead's
+  judge (cold-compile seconds) should record this direction exists.
+- The dual call-site trap (driver.py AND factory.py) repeated for
+  allocate(): both were plumbed in the same edit this time — the R1
+  lesson applied.
+
+## Migration recipe
+
+Port the rewrite as a pre-coloring step inside the allocator: build
+the natural loops (the rotation pass's `_dominators`/`_natural_loops`
+reused read-only); group in-body `sadd(invariant, single-use-const)`
+sites by (base, constant); require the loop's unique external entry;
+move one site's pair there + spill to a fresh slot; rewrite every
+site's uses to per-block reloads; track moved rids so enclosing loops
+do not re-promote their own fills. Count every decline.

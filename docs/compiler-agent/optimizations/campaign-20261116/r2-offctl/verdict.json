@@ -1,0 +1,615 @@
+{
+  "schema": "a100c-candidate-evaluation/v1",
+  "switch": "A100C_LOOP_BASE_SLOT",
+  "switch_value": "off",
+  "steps": [
+    "census",
+    "offcontrol",
+    "correctness",
+    "witnesses",
+    "paired"
+  ],
+  "git": {
+    "head": "e46c0f1872e09b398a8607fcfa1bcca563ca131e",
+    "dirty_files": 6,
+    "dirty": true
+  },
+  "cases": {
+    "attn": {
+      "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+      "census": {
+        "case": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+        "default": {
+          "key": "6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4",
+          "identity": "f0cf25b0701c3d2b",
+          "sha256": "d6b83dd7bc326a82425a1d1350ff306acd4d48853c2b6ca99696c062c2bf20e2",
+          "provenance": "a100c/80e1345e070803bd",
+          "compile_ms": 1709,
+          "emission": {
+            "emitted_lines": 292,
+            "frame_bytes": 736,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 32,
+              "stubs_declined": 17,
+              "stubs_removed": 32
+            },
+            "peephole_immfold": {
+              "declined_consumer": 45,
+              "declined_multi_use": 4,
+              "declined_range": 47,
+              "fired": 35
+            },
+            "peephole_vsl_deaddst": {
+              "dead_vl_setters": 210,
+              "fired": 26
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 78,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 507,
+            "coalesce_declined_uncolored": 1107,
+            "coalesce_fired": 1621,
+            "frame_bytes": 640,
+            "gprs_used": 25,
+            "loop_slot_groups": 58,
+            "loop_slot_promoted": 58,
+            "spill_rounds_bound": 64,
+            "spill_slots": 78,
+            "spilled_values": 20,
+            "vector_bytes_used": 1408,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 11
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4",
+          "header": [
+            "# a100c emitted program: attention_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py",
+            "# specialization identity: f0cf25b0701c3d2b",
+            "# compiler revision: 80e1345e070803bd",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist",
+            "# argument layout: 3aca8bee6fffa2c6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1446,
+          "passes": {
+            "constprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul"
+              ]
+            },
+            "copyprop": {
+              "declined": 2,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 2
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c112",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          },
+          "cache_hit": true
+        },
+        "switched": {
+          "key": "e9ba3fa210144e70f5557e10d336ba7465ec4339ef48d101a4443a25ca1cd270",
+          "identity": "f0cf25b0701c3d2b",
+          "sha256": "169eb02a2098493680b49d80e07af0ffe600dde5942c367b1b4b1d8e5bb52831",
+          "provenance": "a100c/80e1345e070803bd",
+          "compile_ms": 1928,
+          "emission": {
+            "emitted_lines": 283,
+            "frame_bytes": 576,
+            "gprs_assigned": 25,
+            "peephole_branch": {
+              "cmp_declined": 0,
+              "cmp_fused": 49,
+              "stubs_declined": 24,
+              "stubs_removed": 25
+            },
+            "peephole_immfold": {
+              "declined_consumer": 44,
+              "declined_multi_use": 4,
+              "declined_range": 47,
+              "fired": 34
+            },
+            "peephole_vsl_deaddst": {
+              "dead_vl_setters": 210,
+              "fired": 20
+            },
+            "saved_regs": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ],
+            "spill_slots": 27,
+            "vregs_assigned": 11
+          },
+          "allocation": {
+            "coalesce_declined_blocked": 646,
+            "coalesce_declined_uncolored": 1589,
+            "coalesce_fired": 2114,
+            "frame_bytes": 480,
+            "gprs_used": 25,
+            "spill_rounds_bound": 64,
+            "spill_slots": 27,
+            "spilled_values": 27,
+            "vector_bytes_used": 1408,
+            "vector_file_bytes": 4096,
+            "vector_regs_used": 11
+          },
+          "cache_entry": "/home/i_yinzida/compiler-a100-experiment-001/a100c/cache/e9ba3fa210144e70f5557e10d336ba7465ec4339ef48d101a4443a25ca1cd270",
+          "header": [
+            "# a100c emitted program: attention_forward_kernel",
+            "# source: home/i_yinzida/compiler-a100-experiment-001/ops/suite/perf/attention_forward_triton.py",
+            "# specialization identity: f0cf25b0701c3d2b",
+            "# compiler revision: 80e1345e070803bd",
+            "# target model: a100-rvv1-vlen1024/1 (VLEN=1024, file=4096B)",
+            "# options: no-chunk-mask-split,no-loop-const-hoist,no-loop-base-slot",
+            "# argument layout: 3aca8bee6fffa2c6",
+            "# every instruction below traces to a selected MIR op: [opN] carries the source location",
+            "# passes: passes=default"
+          ],
+          "stream_lines": 1363,
+          "passes": {
+            "constprop": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 6,
+              "reasons": {},
+              "rewrites": [
+                "fold arith.mul",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul",
+                "fold convert",
+                "fold arith.mul"
+              ]
+            },
+            "copyprop": {
+              "declined": 2,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {
+                "realize materialises broadcast extents as real": 2
+              },
+              "rewrites": []
+            },
+            "cse": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 9,
+              "reasons": {},
+              "rewrites": [
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs",
+                "cse reshape: 1 use(s) -> rs.2",
+                "cse const: 1 use(s) -> lit",
+                "cse reshape: 1 use(s) -> rs.3",
+                "cse const: 1 use(s) -> c112",
+                "cse broadcast: 1 use(s) -> bc.5",
+                "cse broadcast: 1 use(s) -> bc.6",
+                "cse const: 1 use(s) -> lit"
+              ]
+            },
+            "dce": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 4,
+              "reasons": {},
+              "rewrites": [
+                "dce const",
+                "dce broadcast",
+                "dce broadcast",
+                "dce const"
+              ]
+            },
+            "licm": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            },
+            "strength_reduction": {
+              "declined": 0,
+              "enabled": true,
+              "fired": 0,
+              "reasons": {},
+              "rewrites": []
+            }
+          },
+          "cache_hit": true
+        },
+        "identity_gate": "ok",
+        "stream_diff": {
+          "identical": false,
+          "removed_lines": 813,
+          "added_lines": 730,
+          "removed_mnemonics": {
+            "ld": 161,
+            "li": 122,
+            "sd": 86,
+            "add": 75,
+            "vsetvli": 60,
+            "vmv.v.x": 28,
+            "vluxei64.v": 24,
+            "mv": 23,
+            "(label)": 22,
+            "blt": 20,
+            "vmul.vx": 19,
+            "addi": 17
+          },
+          "added_mnemonics": {
+            "li": 121,
+            "ld": 113,
+            "add": 76,
+            "vsetvli": 70,
+            "sd": 37,
+            "blt": 37,
+            "(label)": 29,
+            "vmv.v.x": 28,
+            "mv": 25,
+            "vluxei64.v": 24,
+            "addi": 19,
+            "vmul.vx": 19
+          },
+          "first_hunks": [
+            {
+              "tag": "replace",
+              "default": [
+                "addi sp, sp, -736"
+              ],
+              "switched": [
+                "addi sp, sp, -576"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t0, 576(sp)",
+                "ld t0, 576(sp)"
+              ],
+              "switched": [
+                "sd t0, 112(sp)",
+                "ld t0, 112(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 592(sp)",
+                "ld a3, 24(t0)"
+              ],
+              "switched": [
+                "sd t1, 128(sp)",
+                "ld t1, 24(t0)",
+                "sd t1, 312(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 608(sp)",
+                "ld t1, 608(sp)"
+              ],
+              "switched": [
+                "sd t1, 144(sp)",
+                "ld t1, 144(sp)"
+              ]
+            },
+            {
+              "tag": "replace",
+              "default": [
+                "sd t1, 600(sp)"
+              ],
+              "switched": [
+                "sd t1, 136(sp)"
+              ]
+            }
+          ]
+        },
+        "compile_ms": {
+          "default": 1709,
+          "switched": 1928,
+          "cache_hit": {
+            "default": true,
+            "switched": true
+          },
+          "note": "comparable only when both entries were built in the same session or both carry their original compile; the binding compile-time check is a cold compile of the heaviest identity",
+          "delta": 219
+        }
+      },
+      "correctness": {
+        "default,t1": {
+          "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+          "group": "suite/perf",
+          "operator": "suite/perf/attention_forward_triton.py",
+          "shape": [
+            4,
+            4,
+            32,
+            64
+          ],
+          "dtype": "float16",
+          "compiled": true,
+          "executed": true,
+          "compared": true,
+          "passed": true,
+          "status": "PASS",
+          "detail": "",
+          "threads": 1,
+          "identity": "0bfd70814fc9",
+          "artifact_sha256": "d6b83dd7bc326a82425a1d1350ff306acd4d48853c2b6ca99696c062c2bf20e2",
+          "artifact_key": "6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4",
+          "cache_hit": true,
+          "launch_seconds": 0.702,
+          "max_abs_error": {
+            "out_ptr": 0.000244140625
+          },
+          "seconds": 0.721
+        },
+        "switched,t1": {
+          "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+          "group": "suite/perf",
+          "operator": "suite/perf/attention_forward_triton.py",
+          "shape": [
+            4,
+            4,
+            32,
+            64
+          ],
+          "dtype": "float16",
+          "compiled": true,
+          "executed": true,
+          "compared": true,
+          "passed": true,
+          "status": "PASS",
+          "detail": "",
+          "threads": 1,
+          "identity": "0bfd70814fc9",
+          "artifact_sha256": "169eb02a2098493680b49d80e07af0ffe600dde5942c367b1b4b1d8e5bb52831",
+          "artifact_key": "e9ba3fa210144e70f5557e10d336ba7465ec4339ef48d101a4443a25ca1cd270",
+          "cache_hit": true,
+          "launch_seconds": 0.698,
+          "max_abs_error": {
+            "out_ptr": 0.000244140625
+          },
+          "seconds": 0.719
+        },
+        "default,t4": {
+          "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+          "group": "suite/perf",
+          "operator": "suite/perf/attention_forward_triton.py",
+          "shape": [
+            4,
+            4,
+            32,
+            64
+          ],
+          "dtype": "float16",
+          "compiled": true,
+          "executed": true,
+          "compared": true,
+          "passed": true,
+          "status": "PASS",
+          "detail": "",
+          "threads": 4,
+          "identity": "0bfd70814fc9",
+          "artifact_sha256": "d6b83dd7bc326a82425a1d1350ff306acd4d48853c2b6ca99696c062c2bf20e2",
+          "artifact_key": "6381e4fc6b8f78b7fd80f2fb9eadca1c7e3ddcd76aab3139bb1658e3cf233fb4",
+          "cache_hit": true,
+          "launch_seconds": 0.225,
+          "max_abs_error": {
+            "out_ptr": 0.000244140625
+          },
+          "seconds": 0.248
+        },
+        "switched,t4": {
+          "id": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+          "group": "suite/perf",
+          "operator": "suite/perf/attention_forward_triton.py",
+          "shape": [
+            4,
+            4,
+            32,
+            64
+          ],
+          "dtype": "float16",
+          "compiled": true,
+          "executed": true,
+          "compared": true,
+          "passed": true,
+          "status": "PASS",
+          "detail": "",
+          "threads": 4,
+          "identity": "0bfd70814fc9",
+          "artifact_sha256": "169eb02a2098493680b49d80e07af0ffe600dde5942c367b1b4b1d8e5bb52831",
+          "artifact_key": "e9ba3fa210144e70f5557e10d336ba7465ec4339ef48d101a4443a25ca1cd270",
+          "cache_hit": true,
+          "launch_seconds": 0.226,
+          "max_abs_error": {
+            "out_ptr": 0.000244140625
+          },
+          "seconds": 0.249
+        }
+      },
+      "paired": {
+        "configs": {
+          "default": {
+            "per_call_total": 11467842.2,
+            "program_region_total": 10917537.0,
+            "identity": "f0cf25b0701c3d2b",
+            "evidence": "docs/compiler-agent/optimizations/campaign-20261116/r2-offctl/paired/default-attn/metrics.json"
+          },
+          "switched": {
+            "per_call_total": 13018712.0,
+            "program_region_total": 11822755.0,
+            "identity": "f0cf25b0701c3d2b",
+            "evidence": "docs/compiler-agent/optimizations/campaign-20261116/r2-offctl/paired/switched-attn/metrics.json"
+          }
+        },
+        "default_per_call": 11467842.2,
+        "default_program_region": 10917537.0,
+        "round_delta_vs_baseline": -11.913,
+        "round_delta_vs_baseline_program_region": -7.657,
+        "rule_marginal_default_vs_switched": -11.913,
+        "rule_marginal_program_region": -7.657,
+        "note": "negative marginal = the default (rule-on) configuration executes fewer instructions; small cases judge on program_region (deterministic), per_call carries the runtime noise band"
+      }
+    }
+  },
+  "problems": [],
+  "offcontrol": {
+    "status": "identical",
+    "case": "suite/perf/attention_forward_triton.py#[4, 4, 32, 64]#float16",
+    "baseline_program_s": "docs/compiler-agent/optimizations/k3-loop-slot-promote-20261116/baseline-r1tree-attn-program.S",
+    "switched_stream_lines": 1363,
+    "baseline_stream_lines": 1363,
+    "first_difference": null
+  },
+  "witnesses": {
+    "check_no_name_dispatch.py": {
+      "exit_code": 0,
+      "expected": 0,
+      "description": "injects a name branch; the check must catch it",
+      "seconds": 107.144,
+      "stderr_tail": "",
+      "gate": "ok"
+    },
+    "check_no_name_dispatch.py --witness": {
+      "exit_code": 1,
+      "expected": "nonzero",
+      "description": "injects a name branch; the check must catch it",
+      "seconds": 103.723,
+      "stderr_tail": "",
+      "gate": "ok"
+    },
+    "check_numeric_policy.py": {
+      "exit_code": 0,
+      "expected": 0,
+      "description": "widens a tolerance; the check must catch it",
+      "seconds": 1.201,
+      "stderr_tail": "",
+      "gate": "ok"
+    },
+    "check_numeric_policy.py --witness": {
+      "exit_code": 1,
+      "expected": "nonzero",
+      "description": "widens a tolerance; the check must catch it",
+      "seconds": 0.203,
+      "stderr_tail": "",
+      "gate": "ok"
+    },
+    "check_masked_tails.py": {
+      "exit_code": 0,
+      "expected": 0,
+      "description": "drops the tail predicate; the ragged case must fail (exit 1 would mean the witness is vacuous)",
+      "seconds": 0.429,
+      "stderr_tail": "",
+      "gate": "ok"
+    },
+    "check_masked_tails.py --witness": {
+      "exit_code": 0,
+      "expected": 0,
+      "description": "drops the tail predicate; the ragged case must fail (exit 1 would mean the witness is vacuous)",
+      "seconds": 0.543,
+      "stderr_tail": "",
+      "gate": "ok"
+    },
+    "check_stage_barriers.py": {
+      "exit_code": 0,
+      "expected": 0,
+      "description": "drops the stage barrier; the check must catch it",
+      "seconds": 1.128,
+      "stderr_tail": "",
+      "gate": "ok"
+    },
+    "check_stage_barriers.py --witness": {
+      "exit_code": 1,
+      "expected": "nonzero",
+      "description": "drops the stage barrier; the check must catch it",
+      "seconds": 1.312,
+      "stderr_tail": "",
+      "gate": "ok"
+    }
+  },
+  "seconds": 244.8,
+  "ok": true
+}
