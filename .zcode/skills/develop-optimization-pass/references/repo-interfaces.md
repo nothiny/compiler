@@ -17,6 +17,18 @@ nohup, progress to a log) and are then polled — never a silent foreground
 wait. `run_scan.py` writes a `--journal` and supports `--resume`; use them for
 every corpus-scale run.
 
+## Entry point: the candidate evaluator
+
+One tool wraps this file's whole chain — staging census, correctness,
+witnesses, paired metrics and the off-control — around one switch and one
+case set: `tools/optimization/evaluate_candidate.py` (commands in its
+section below). Run it instead of hand-assembling the chain. The
+per-command sections that follow are the layers it wraps: read them to
+know what it does; invoke them directly only when debugging the chain
+itself. Even a quick smoke compiles through the canonical staging — the
+staging-identity trap has bitten rounds that used an ad-hoc `make_case`
+smoke, most recently despite the warning.
+
 ## Compile one case and inspect every stage
 
 ```python
@@ -123,6 +135,37 @@ streams identical while the round's table carried a -1.14% "def delta"
 inside that envelope). Exit code 0 means every executed step's gate held.
 Full-set runs with correctness/paired are long: run them detached per the
 long-command rule and poll `verdict.json`.
+
+## Flipping a rule's default (the checklist three flips established)
+
+Promoting a behavior switch's default is a round outcome with its own route
+(established by A100C_ARG_COALESCE, A100C_MIRPASS_PRED and A100C_IMM_FOLD):
+
+1. the measurement that justifies it: the rule's marginal on the resulting
+   default in BOTH judging columns (per-call aggregate and program-region),
+   with the pre-flip record left intact in the earlier round's RECORD;
+2. `a100c/driver.py`: the field's default flips, its docstring carries the
+   measured reason, and the switch direction inverts (an opt-in `...=on`
+   becomes an opt-out `...=off`; the switch was already in the artifact
+   identity, so no stale cache entry can serve);
+3. off-control byte-identity: the opt-out build's instruction stream equals
+   the pre-flip default's — save the pre-flip default artifact's
+   `program.S` first, then `evaluate_candidate.py ... --baseline-program-S`;
+4. `ARCHITECTURE_CONSTRAINTS.json`: revise the affected entries (the pass
+   table's switch direction and profitability, the module responsibility
+   texts) and re-render AGENTS.md through
+   `compiler_agent.architecture.write_agents` (the workflow package on the
+   `.env` PYTHONPATH) — never edit the AGENTS.md block by hand;
+5. `python3 -m compiler_agent --root . architecture-check
+   --declaration-only`: the recorded pre-existing symbol-drift failures are
+   re-verified unchanged (stash the round's changes, run, compare) — they
+   are pre-existing debt, not a new regression; the revised JSON itself
+   must validate and render;
+6. full-input regression at the NEW default (a cold cache for every
+   identity): background, sharded, journaled; the six pre-existing TIMEOUTs
+   are the known baseline;
+7. the round's RECORD, INDEX row, Snapshot update, and paired_cases.json
+   baseline refresh (both columns).
 
 ## The proxy metric: guest dynamic instructions per call
 

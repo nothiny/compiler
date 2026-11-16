@@ -15,7 +15,9 @@ Give each record a stable id. Preserve prior results and link follow-up attempts
 do not overwrite a failed attempt with its later successful outcome. Link raw
 reports, code revisions and measured artifact identities. The index should make
 records discoverable by transformation, IR structure, architectural/data-structure
-lesson and outcome, rather than only by operator name.
+lesson and outcome, rather than only by operator name; a negative record's
+index row carries its closure axis, so the no-retry list reads as
+no-retry-unless-a-new-axis.
 
 ## Record contents
 
@@ -27,6 +29,15 @@ State the human's requested scope, candidate, baseline/candidate revisions and
 status: proposed, accepted, rejected, reverted, or incomplete. For diagnosis-only
 requests, record the recommendation and end there; do not fabricate implementation
 or practice findings. Record failed attempts and their next useful experiment.
+
+A failed, declined or reverted attempt additionally states its **closure
+axis**: the exact axis the negative result closes — the mechanism, the
+layer, the lever, the form, the judging metric — phrased so a later round
+knows what NEW axis would reopen it. "Hoisting this class is negative"
+does not close "folding this class" (the immediate-fold round reopened the
+sconst mass that two hoisting verdicts had closed, by splitting the class
+on form). A closed lead recorded without its axis reads broader than it is
+and silently blocks future rounds.
 
 ### Why this optimization
 

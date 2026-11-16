@@ -2,11 +2,14 @@
 name: develop-optimization-pass
 description: >-
   Develop or improve ONE compiler optimization in this project (a100c): locate a
-  real, measured opportunity, write its rule contract before implementing, place
-  it in the right layer (pass, lowering, backend, emitter), implement it with a
-  behavior switch and traceable counters, validate positive/negative/regression
-  evidence, and record it for reuse. Use for any pass-development or
-  pass-improvement task under human direction.
+  real, measured opportunity (a recorded lead, a fresh census, or a closed class
+  split on a new axis), let the per-site dynamic census kill weak candidates
+  before implementation, write the surviving candidate's rule contract before
+  coding, place it in the right layer (pass, lowering, backend, emitter),
+  implement it with a behavior switch and traceable counters, validate
+  positive/negative/regression evidence through the candidate evaluator, and
+  record it for reuse. Use for any pass-development or pass-improvement task
+  under human direction.
 ---
 
 # develop-optimization-pass
@@ -39,10 +42,16 @@ Load the references you need, not all of them at once:
 
 1. **Locate a real opportunity.** Never start from a transform you want to
    apply; start from a measured or directly observable cost: a metrics origin
-   class from `tools/profiling/`, a static census of the emitted forms, or a
-   recorded open lead in the round INDEX. Check the case library first: the
-   backend may already do it, or a prior round may have measured it net
-   negative (a closed lead stays closed until its recorded reason changes).
+   class from `tools/profiling/`, a static or dynamic-weighted census of the
+   emitted forms, a recorded open lead in the round INDEX, or an exploration
+   pass over the current default (a fresh census that may also split a closed
+   class on a NEW axis — a "structural" verdict is lever-specific; cite the
+   closed verdict's exact lever before reopening). Check the case library
+   first: the backend may already do it, or a prior round may have measured
+   it net negative (a closed lead stays closed until its recorded axis is
+   split, never retried unchanged). The per-site dynamic census can kill a
+   candidate before implementation — an empty accept class is a first-class
+   decline (the counted-loop reversal precedent: zero implementation cost).
 2. **Write the rule contract first.** Every rewrite you will implement gets
    the seven fields of [the rule contract](references/rule-contract.md) —
    match pattern, legality, transform, profitability, refusal conditions,
@@ -62,19 +71,26 @@ Load the references you need, not all of them at once:
    fired/declined counters in the artifact stats, and tests beside the other
    round tests. No operator/kernel/benchmark-name branching anywhere
    (`tools/check_no_name_dispatch.py --witness` must fail).
-5. **Validate the contract, then the corpus.** Positive cases (the rewrite
-   fires and the form is as specified), refusal cases (each declined condition
-   keeps the original form), boundary/multi-use/shape variants, the stage
-   verifiers, the four witness checks, the family scan, then the full-input
-   regression. Numeric policy never changes; tolerances and references are read
-   from the case. A failed check is evidence, not an obstacle: fix the rule or
+5. **Validate the contract, then the corpus — through the evaluator.**
+   `tools/optimization/evaluate_candidate.py` is the standard chain's
+   executor: `--steps census,offcontrol,correctness,witnesses --witness-mode`
+   gives the fired/declined counters, the on/off instruction-stream change
+   surface, the byte-exact off-control, execute-and-compare under each
+   case's own policy, and the four witnesses. The round's own test module
+   (positive, refusal, off-switch checks), the family scan and the
+   full-input regression remain run_scan/test jobs (background + journal).
+   Numeric policy never changes; tolerances and references are read from
+   the case. A failed check is evidence, not an obstacle: fix the rule or
    record the refusal.
-6. **Measure paired, same tree.** Baseline (or switch-off) vs switch-on under
-   the same identity rules, using the recorded paired-case set plus any case
-   the census says the new rule accepts or declines interestingly. Report
-   regressions as regressions. The proxy metric (guest dynamic instructions
-   per call) is the judge; QEMU wall time is auxiliary; no board-speedup claim
-   without board evidence.
+6. **Measure paired, same tree — through the evaluator's paired step.**
+   `--steps paired` runs both configurations over the paired set
+   (`tools/optimization/paired_cases.json`; refresh its baselines at each
+   round's close) and reports per-call AND program-region marginals plus the
+   round delta. Judge small cases on program-region (the deterministic
+   column); per-call totals carry the runtime noise band. Report regressions
+   as regressions. The proxy metric (guest dynamic instructions per call) is
+   the judge; QEMU wall time is auxiliary; no board-speedup claim without
+   board evidence.
 7. **Record and feed back.** Write the record under
    `docs/compiler-agent/optimizations/` in the established format and update
    `INDEX.md`. Anything the round taught about *how to develop* rules (a new
