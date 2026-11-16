@@ -22,10 +22,9 @@ for a new session.
   2,728/2,734 PASS + the six pre-existing TIMEOUTs (complex_svd [17] ×3,
   deconv3d [1,4,8,8,8] ×3), zero new non-PASS; evidence
   `k3-imm-fold-20261116/evidence/full-input/`. The combined-tree scan
-  `final-full` (imm-fold + splat CSE) reached 1,366 cases (1,363 PASS +
-  three of the known six TIMEOUTs, zero new non-PASS) at the session
-  close — journaled and resumable; its progress snapshot is beside the
-  shard reports. Budget-marginal gdn2 [17] f16 cold compile 158.1s at
+  `final-full` (imm-fold + splat CSE, all 2,734 cases) completed with
+  the identical result: 2,728 PASS + the same six pre-existing
+  TIMEOUTs, zero new non-PASS. Budget-marginal gdn2 [17] f16 cold compile 158.1s at
   the fold tree (faster again).
 - revision ids recorded before 2026-11-16 may dangle: git history was
   rewritten twice; map old ids through `docs/compiler-agent/GIT_HISTORY_REWRITE.json`

@@ -243,11 +243,11 @@ path (default = fold on; `default-*.json`/`switched-*.json` in
   exactly the pre-existing six** (complex_svd [17] ×3, deconv3d
   [1,4,8,8,8] ×3), **zero new non-PASS**. Evidence:
   `evidence/full-input/` (shard reports + the union summary). The
-  combined tree (imm-fold + splat CSE) scan `final-full` was launched
-  at the session close and reached 1,366 cases (1,363 PASS + the three
-  complex_svd TIMEOUTs of the known six — zero new non-PASS) before
-  the close; its journals under `/tmp/final-full/` are resumable and
-  the progress snapshot is `evidence/full-input/final-full-progress.json`.
+  combined tree (imm-fold + splat CSE) scan `final-full` COMPLETED the
+  same way after the commit: **2,734 cases: 2,728 PASS + the same six
+  pre-existing TIMEOUTs, zero new non-PASS** (evidence:
+  `evidence/full-input/final-shard0..3-report.json` +
+  `final-full-progress.json`).
 - **Compile time** (budget-marginal identity, the gdn2 [17] family at
   the fold tree, measured concurrently with the scan shards — noted
   condition): f32 88.9s, f16 **158.1s**, bf16 165.9s — all at or below
