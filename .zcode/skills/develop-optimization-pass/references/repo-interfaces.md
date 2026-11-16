@@ -164,6 +164,40 @@ job. Raw per-pc counts and staged objects are deleted after reading unless
 `--keep-raw`. The output feeds LEADS.md rows and the exploration round's
 entry ranking.
 
+## The tiered full-input policy (full scans cost hours; spend them by trigger)
+
+A full 2,734-case run is dominated by cold compiles and costs hours. It is
+owed by TRIGGER, not by every round:
+
+- **Tier A — every round, no exceptions**: the round's own test module
+  (positive / refusal / off-switch), the evaluator chain over the paired
+  set, the family scans the census says the rule touches, the multi-worker
+  spot checks.
+- **Tier B — the incremental tier (the default when the round ships
+  artifacts that differ from the last bound full run)**: determine the diff
+  set — the identities whose artifacts changed — and execute-and-compare
+  exactly those (`run_scan.py run --operator <affected> ...`).  The strong
+  form compares per-identity digests against the last bound full run's
+  per-case `artifact_sha256` (a cold compile sweep; expensive but exact);
+  the cheap form derives the set from the census's accept families plus the
+  declared affected set.  Unchanged identities REUSE the still-bound
+  evidence — recorded as reuse, never assumed.  An unexpected diff-set
+  member (outside the declared affected families) is a FINDING, not noise:
+  treat it as a defect before closing the round.
+- **Tier C — the full run, on enumerated triggers only**: a default flip
+  (Flipping-a-default step 6 stays mandatory); the closing round of an
+  amortized batch (the deferred ledger must be empty at close); a diff set
+  that grew near-full; or the human asks.
+
+Amortization ledger: a round that ships no default-configuration change
+(an opt-in rule, a diagnosis-only or design-proposal round) records
+`full-input: DEFERRED to the next default-changing round` in its RECORD;
+the next default-changing round's full run clears the ledger for every
+deferred round since the last bound run. The loop-materialization
+precedent (per-round skip, one run on the five-candidate combined tree) is
+the shape — the difference is that the deferral is now a recorded rule,
+not an ad-hoc scope reduction.
+
 ## Flipping a rule's default (the checklist three flips established)
 
 Promoting a behavior switch's default is a round outcome with its own route

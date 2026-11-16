@@ -51,8 +51,11 @@ These are optional routes, not automatic follow-up stages of every optimization.
    another practical way to compare enabled and disabled behavior. Avoid operator
    name dispatch, precomputed answers and reference fallbacks. Fastpaths require
    structural guards and a correct fallback.
-5. Run relevant legality and rejection checks, then full input execution and
-   comparison at the candidate revision. Measure against the comparable baseline
+5. Run relevant legality and rejection checks; the full input execution and
+   comparison at the candidate revision is owed by trigger, not by default —
+   tier it per the project's policy (every round validates its affected set;
+   the complete corpus run waits for a default flip, an amortized batch's
+   closing round, or final acceptance). Measure against the comparable baseline
    outside the profiler; accept a performance claim only for reproduced improvement
    beyond recorded noise. Repair or roll back unsuccessful candidates and retain
    the evidence. Never change original references, cases or comparison tolerances.

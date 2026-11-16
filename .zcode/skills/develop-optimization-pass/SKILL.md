@@ -108,9 +108,16 @@ Load the references you need, not all of them at once:
 
 ## Hard rules
 
-- Correctness is load-bearing: the full-input regression runs at the candidate
-  revision with the new rule enabled; a scoped family scan alone does not close
-  a round.
+- Correctness is load-bearing, and the full-input regression is TIERED (the
+  policy lives in [repo interfaces](references/repo-interfaces.md)): every
+  round owes the tier-A set (its test module, the evaluator chain over the
+  paired set, the census-affected family scans, the multi-worker spot
+  checks); the complete 2,734-case run is owed by TRIGGER, not by default —
+  a default flip, the closing round of an amortized batch, a diff set grown
+  near-full. Otherwise the incremental tier covers the changed identities
+  and the unchanged ones reuse the still-bound evidence, recorded as reuse.
+  A deferred full run is written as DEFERRED in the RECORD and cleared by
+  the next default-changing round — never silently skipped.
 - A rewrite that fires zero times on the corpus is still delivered if its
   machinery is validated and the zero is measured and explained (the store-half
   precedent) — but say exactly that; do not let it ride as an unmeasured
