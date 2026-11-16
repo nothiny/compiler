@@ -22,6 +22,18 @@ full evidence.
 - The QEMU proxy metric counts instructions, not cycles: a same-count rewrite
   (e.g. multiply→shift) shows 0% here even when real silicon benefits. Say so
   explicitly when it applies; board timing needs the board pack, not QEMU.
+- Small-case comparisons read the **program-region** field, never the per-call
+  total: the per-call total carries a ~500-600-op runtime dispatch floor and a
+  ±10-25% runtime-region noise band (identical programs measured 1069 vs 1327
+  on sin16); the program region is deterministic. The materialization round's
+  "+1.34% regression" was program-region -13.05%.
+- Recorded revision ids bind through TWO rewrite maps, not one: original →
+  `GIT_HISTORY_REWRITE.json` (2026-11-11) → `GIT_HISTORY_REWRITE-2.json`
+  (2026-11-16) → current. Chaining through only the first map leaves hashes
+  dangling (verified: all first-rewrite targets are MISSING in the current
+  branch); some pre-2026-11-11 commits collapsed together (c706ebb+7557ef2,
+  3ed513e+3896065), so the round RECORDs, not commit identity, are the
+  content of record.
 
 ## Techniques that worked (with their records)
 
@@ -109,10 +121,19 @@ full evidence.
   shape can shift coloring decisions — measure the paired set, watch the
   spill/reload counters, and record allocation-perturbation regressions
   honestly (softmax_log +0.86% and +2.05% classes exist in the records).
-- Known open leads at the last round's close: the allocator's
-  stability/coalescing under CFG-shape changes (the rotation's opt-in
-  blocker: attention +101k mv on a -94.7k j win), the ~649k/call reload
-  boundary on attention (an unexplained allocator behavior post-split),
-  the operator_entry skeleton (10-15%, unattributed), and the structural
-  sconst mass (li 4 / li 2048 classes — measured as having no algebraic
-  lever).
+- Known open leads at the last round's close — status after the 2026-11-16
+  cross-round retrospective (design-retrospectives/cross-round-retrospective-
+  20261116.md): the allocator's stability/coalescing under CFG-shape changes
+  REMAINS the #1 lead (the rotation's opt-in blocker: attention +101k mv on a
+  -94.7k j win) and the recommended first attack of the next round; the ~649k
+  reload boundary is RESOLVED (no defect — the r9/r10 reloads are the guard
+  blocks' own block-scoped reloads, the "inside chunk9_body" reading was a
+  block-membership tooling artifact, and the guard predicate then deleted
+  those blocks: reload 728k→609k, ~403k after the edge-reload deferral);
+  operator_entry is attributed (1.05M/call = 4.4% of attention, a dispatch
+  floor on the smallest cases, diminishing returns); the structural sconst
+  mass is judged STRUCTURAL under the current remat policy (no algebraic
+  lever, hoisting measured negative twice). Second-priority lead: the vsetvli
+  staging region dance (~2.40M/call on attention) via region-scheduler
+  restructure or staging round-trip elimination — design-class, no
+  implementation evidence yet.
