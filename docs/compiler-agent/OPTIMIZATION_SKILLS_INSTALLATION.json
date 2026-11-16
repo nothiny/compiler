@@ -75,6 +75,30 @@
       "loaded_via": "the session Skill tool (verified in the branch-fuse round session)"
     }
   ],
+  "local_adaptations": [
+    {
+      "date": "2026-11-16T15:29:56+08:00",
+      "reason": "post-vendoring path repair: two vendored skills referenced files that exist only in the sibling workflow checkout (docs/compiler-knowledge/targets/k3-a100.md; adapters/a100/), contradicting the no-sibling-checkout dependency in update_policy",
+      "policy": "project-local by design: the workflow-home originals keep their checkout-relative paths (correct there). Re-vendoring from the workflow checkout will overwrite these files; re-apply the adaptation from this record.",
+      "changes": [
+        {
+          "file": ".zcode/skills/optimization/SKILL.md",
+          "change": "the target-knowledge pointer now resolves inside this project (docs/compiler-agent/TARGET_SUMMARY.md + usage.md), with the workflow checkout's k3-a100.md noted as optional upstream source",
+          "sha256": "03e2bd1b8534136764e177b159a82dd2e4802487521ce5cbfc21464a8e12b988"
+        },
+        {
+          "file": ".zcode/skills/profile-to-compiler-pass/SKILL.md",
+          "change": "the bundled-adapter instructions replaced by this project's adapter declaration (tools/profiling/collect_metrics.py; contract in develop-optimization-pass/references/repo-interfaces.md); bundled adapters/a100/ noted as reference-only",
+          "sha256": "9f199d33d5214f96c3b4d02fc7e99bf350d60e8a1968f698231e14e87ddf18c6"
+        },
+        {
+          "file": ".zcode/skills/optimization/references/human-guided-lifecycle.md",
+          "change": "the pre-use note now maps prompt paths to the vendored in-repo skill locations (.zcode/skills/<name>) and names the plugin-provided build-phase skills",
+          "sha256": "444565c9f25b752d908aa866be310599a05172e17b0cd4ba8cbded1d58c2a39a"
+        }
+      ]
+    }
+  ],
   "vendored_at": "2026-11-16T15:00:00+08:00",
-  "verification": "the vendored optimization/SKILL.md sha256 matches the files_sha256 recorded at installation (the source checkout is still at the recorded revision 045391b)"
+  "verification": "the vendored files match the files_sha256 recorded at installation, except the three files recorded under local_adaptations (project-local path repair, 2026-11-16); the source checkout is still at the recorded revision 045391b"
 }

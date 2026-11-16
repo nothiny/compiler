@@ -71,9 +71,14 @@ performance measurements, and record why profiling was reduced or omitted.
 
 ## Measurement and evidence
 
-For K3 A100 single-operator executables, follow `A100-NATIVE-OPERATOR` and
-`A100-OPERATOR-TIMING` in the
-[target knowledge](../../docs/compiler-knowledge/targets/k3-a100.md).
+For K3 A100 single-operator executables, follow the target and timing
+conventions recorded in this project: the execution facts in
+[docs/compiler-agent/TARGET_SUMMARY.md](../../../docs/compiler-agent/TARGET_SUMMARY.md)
+and the two-endpoint run and timing contract in [usage.md](../../../usage.md)
+(run contract §4, board execution and timing conventions §5). The workflow
+checkout's `docs/compiler-knowledge/targets/k3-a100.md`
+(`A100-NATIVE-OPERATOR` / `A100-OPERATOR-TIMING`) remains the upstream source
+when that checkout is present; this vendored copy does not depend on it.
 Compare native full-operator calls across relevant 1/2/4/8-thread configurations,
 vectorization choices and tile sizes within the requested experiment. Choose the
 fastest correct configuration per workload while preserving required multi-core

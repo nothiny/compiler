@@ -7,6 +7,16 @@ cd /home/i_yinzida/compiler-a100-experiment-001
 set -a; . ./.env; set +a
 ```
 
+## Long commands: keep foreground work well under 10 minutes
+
+The session harness terminates a worker after ~600s without output; three
+dispatched workers (T043, WTI050, WTI052) died this way mid-run and had to be
+recovered by hand. Full test batteries, full-input scans, family scans and any
+command expected to run longer than a few minutes run detached (background or
+nohup, progress to a log) and are then polled — never a silent foreground
+wait. `run_scan.py` writes a `--journal` and supports `--resume`; use them for
+every corpus-scale run.
+
 ## Compile one case and inspect every stage
 
 ```python
@@ -51,14 +61,68 @@ Statuses: `PASS` (executed + compared under the case's own policy),
 `EVIDENCE_FAIL`. Exit code 0 = the run completed (per-case failures are rows,
 not exit failures). Numeric policy comes from the case; never widen it.
 
-## The four witness checks (each `--witness` must exit nonzero)
+## The four witness checks
+
+Two exit-code conventions (do not assume a uniform one):
 
 ```bash
 python3 tools/check_no_name_dispatch.py [--witness]   # required: no name branching
 python3 tools/check_numeric_policy.py   [--witness]
-python3 tools/check_masked_tails.py     [--witness]
 python3 tools/check_stage_barriers.py   [--witness]
+# these three: --witness injects a defect and MUST EXIT NONZERO (caught)
+
+python3 tools/check_masked_tails.py     [--witness]
+# inverted: --witness builds the degraded (tail-predicate-dropped) artifact
+# and requires the ragged CASE to fail; the script exits 0 when that
+# demonstration succeeds ("the ragged case FAILS as required") and exits 1
+# when the witness is vacuous (the guard stayed intact)
 ```
+
+## The candidate evaluator: one call for the standard chain
+
+`tools/optimization/evaluate_candidate.py` wraps this file's chain — staging
+census (fired/declined counters, emission/allocation stats, the on/off
+instruction-stream change surface), execute-and-compare correctness under
+each case's own policy, the four witness checks, the paired metric
+collection, and the off-control stream comparison — around one switch and
+one case set, and writes a single `verdict.json` that carries the cache key
+and specialization identity every step actually used (the staging-identity
+trap is closed by construction: it stages through the scan driver's own
+`enumerated_rows`/`build_case`/native-device path, never an ad-hoc
+`make_case`).
+
+```bash
+# fast, compile-only (cache hits when the artifacts exist)
+python3 -B tools/optimization/evaluate_candidate.py \
+  --switch A100C_<NAME> --switch-value off \
+  --steps census,offcontrol --out <round-dir>/eval
+# the QEMU-bearing steps, one case at a time or the full paired set
+python3 -B tools/optimization/evaluate_candidate.py \
+  --switch A100C_<NAME> --only attn --steps correctness,paired \
+  --out <round-dir>/eval
+# the witnesses, positive mode plus the must-fail proof
+python3 -B tools/optimization/evaluate_candidate.py \
+  --switch A100C_<NAME> --steps witnesses --witness-mode --out <round-dir>/eval
+```
+
+The case set defaults to `tools/optimization/paired_cases.json` — maintain
+it at each round's close (names, operator/shape/dtype and the closing
+round's default-configuration `baseline_per_call` numbers; the paired step
+computes both the round delta against them and the same-tree rule marginal
+default-vs-switched). The off-control step compares the switched build's
+header-stripped instruction stream against `--baseline-program-S` (the same
+case compiled at the pre-change revision through the same staging path;
+exactly one `--only` case) — byte equality expected; without a baseline it
+records `skipped_no_baseline`. Census hard-fails when the switch does not
+change the artifact key (an unwired `identity_part()`). An identical
+on/off stream on a case is reported as exactly that — the rule does not
+change that case's emission; cross-check it against the paired numbers
+before claiming a dynamic effect (the small paired cases carry the ±~1%
+noise envelope; the matmul16 EDGE_RELOAD smoke on 2026-11-16 found both
+streams identical while the round's table carried a -1.14% "def delta"
+inside that envelope). Exit code 0 means every executed step's gate held.
+Full-set runs with correctness/paired are long: run them detached per the
+long-command rule and poll `verdict.json`.
 
 ## The proxy metric: guest dynamic instructions per call
 
@@ -81,6 +145,17 @@ Three-way comparison: baseline tree (or the recorded baseline numbers) vs
 candidate-with-switch-off vs candidate-with-switch-on, same case identities.
 The off side's `program.S` should be byte-identical to the baseline emission
 for unchanged paths (the `asm_join` digest check).
+
+**Same-identity controls (a recorded trap).** The off-control byte-compare is
+only meaningful at the same specialization identity, and the identity depends
+on staging: `collect_metrics.py` stages through the harness golden-input
+path, while an ad-hoc `make_case(...)` binds scalars differently and lands on
+a different identity (branch-fuse round: `f0cf25b0` vs `896d5a68` — the
+first off-control diff failed exactly here). Derive the off side from the
+metric tool's own compile or a recorded cache key, never from a fresh ad-hoc
+`make_case`; if a diff shows whole-file op-index drift (different
+legalize/allocation output), suspect an identity mismatch before suspecting
+the rule.
 
 ## Tests
 

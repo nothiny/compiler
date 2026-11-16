@@ -6,8 +6,13 @@
 ## 使用前说明
 
 - 在生成编译器项目中运行 agent；工作流仓库只存放 skill，不存放生成编译器。
-- 提示词中的工作流路径是 `/path/to/compiler-agent-workflow`。
-  如果 checkout 在别处，复制前替换该前缀。
+- 本仓库（compiler-a100-experiment-001）已把优化族 skill vendor 为仓库内真文件：
+  复制提示词时，把 `/path/to/compiler-agent-workflow/skills/<name>/...` 替换为
+  仓库内路径 `.zcode/skills/<name>/...`（optimization、profile-to-compiler-pass、
+  compiler-pass-porting、compiler-design-retrospective、develop-optimization-pass
+  均已 vendored）。compiler-planning、plan-review、coding、testing、
+  final-validation 未 vendored，由 compiler-workflow 插件按名提供
+  （如 `compiler-workflow:coding`）；涉及它们的行直接换成 skill 名。
 - 将 `【……】` 替换为实际选择或绝对路径。记录路径应指向相应项目的
   `docs/compiler-agent/`，跨项目引用时保留项目、版本和证据来源。
 - V1、V2 是示例版本名称。循环不变量外提、访存优化和向量化只是可能的方向，

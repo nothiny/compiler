@@ -82,22 +82,17 @@ Do not invent commands, report APIs, metrics, permissions, or code mappings. If
 a capability is absent, report `adapter_required`, `environment_blocked`, or
 `evidence_needed` with the exact missing evidence.
 
-For the bundled adapter, read `adapters/a100/README.md` and its configuration
-example from the workflow checkout. Use
-the recorded RISC-V target and environment facts for the run.
-Derive its configuration from the current project's actual runner, compiled
-artifact, report paths, IR exports, and pass catalog; the agent writes this
-configuration as an experiment artifact, not a new user-supplied input.
-Collection may be sharded across verified, available A100 core sets using
-`adapters/shard.py` (`--cores`, one child per core set, `{cases}` round-robin).
-Identify eligible cores from the declared target-side topology and enablement
-evidence; never assume core IDs or availability. Check the declared counter
-scope and interference before collecting in parallel: counters need not be
-core-local, and co-running cases does not establish comparable latency.
-Run the adapter's normalize/attribute/recommend once over the merged reports.
-Invoke its script using the workflow checkout's absolute path so the project
-need not import or install this repository. An existing project adapter takes
-precedence when it exposes the required evidence.
+In this repository the adapter role is served by the project's own profiling
+chain: `tools/profiling/collect_metrics.py` stages each case exactly like the
+scan, executes it twice under QEMU with the full instruction-count plugin,
+differences to a steady-state per-call profile, and joins per-pc counts with
+the compiler-side origin manifest; raw reports are retained beside the
+normalized `metrics.json` (per-call totals and origin-category attribution).
+Its commands and output contract are documented in
+[the repo interfaces](../develop-optimization-pass/references/repo-interfaces.md)
+— use that chain here. The workflow checkout's bundled `adapters/a100/`
+remains a reference implementation for other projects; this vendored copy
+must not depend on it.
 
 ## Outputs
 
